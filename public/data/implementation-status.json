@@ -2,8 +2,8 @@
   "meta": {
     "source": "nightly",
     "steel_version": "0.17.1+mc26.3",
-    "steel_commit": "5841aea4107723a4c96c6698b9df52127c4e1c04",
-    "steel_committed_at": "2026-11-30T19:09:13+01:00",
+    "steel_commit": "2886c162b70965166bcc7b5f25147162d25501fe",
+    "steel_committed_at": "2026-11-30T19:17:36+01:00",
     "latest_release": "v0.17.1+mc26.3"
   },
   "blocks": {
@@ -7204,9 +7204,7 @@
     },
     "BoneMealItem": {
       "implemented": true,
-      "todos": [
-        "implement coral and underwater bonemeal tag selection."
-      ],
+      "todos": [],
       "entries": [
         "bone_meal"
       ],
