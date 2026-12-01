@@ -21,10 +21,6 @@ Steel uses a few terms differently from vanilla Minecraft and from Mojang's inte
 | [Portal Target](#portal-target)     | The same-domain world a portal sends entities to                        |
 | [Storage Backend](#storage-backend) | The system used to store world or player data                           |
 
-## Block State
-
-A **block state** is a block type together with the values of its properties, such as a direction or connection state. Different states of the same block type can have different behavior or appearance.
-
 ## Identifier
 
 An **identifier** is a name made from a namespace and a path, written as `namespace:path`.
@@ -74,10 +70,6 @@ Some generators always target one dimension. For example, `minecraft:overworld` 
 A **portal target** is the same-domain world that a portal sends an entity to.
 
 Steel uses vanilla conventional names by default: `overworld`, `the_nether` and `the_end`. Worlds with custom names can override this with `nether_portal_target` and `end_portal_target` in `worlds.toml`.
-
-## Storage Backend
-
-A **storage backend** determines how world or player data is stored. Steel provides disk storage, which persists data, and RAM storage, which keeps data in memory and does not save it between runs.
 
 ## Related Pages
 

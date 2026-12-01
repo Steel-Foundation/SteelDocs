@@ -187,7 +187,7 @@ cargo build-native --release
 | `cargo clippy`                 | Run the linter                                                                          |
 
 >[!caution]
->Native builds can't be executed on other machines, only in the same one where they were compiled or one that shares the same architecture.
+>Native builds can't be executed on other machines, only in the same one where they were compiled or one that shares the same cpu chipset.
 
 #### Build Features
 
@@ -215,7 +215,7 @@ cargo build-native --no-default-features
 **Deadlock Detection** is particularly useful during development if you're experiencing hangs or suspect lock-related issues. When enabled, parking_lot will detect potential deadlocks and panic with diagnostic information.
 
 ### Running the Server
-To run the server, navigate to the directory where the source was cloned and compiled and run one of these three commands:
+To run the server, navigate to the directory where the source was cloned and run one of these three commands:
 ```bash
 # Run directly with cargo (debug mode)
 cargo run-native
