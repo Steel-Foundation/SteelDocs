@@ -15,7 +15,7 @@
         "Debian": "ghcr.io\/pterodactyl\/yolks:debian"
     },
     "file_denylist": [],
-    "startup": ".\/steel",
+    "startup": ".\/steel --plain",
     "config": {
         "files": "{\r\n    \"config\/config.toml\": {\r\n        \"parser\": \"toml\",\r\n        \"find\": {\r\n            \"server.server_port\": \"{{server.build.default.port}}\"\r\n        }\r\n    }\r\n}",
         "startup": "{\r\n    \"done\": \"Started Steel Server\"\r\n}",
