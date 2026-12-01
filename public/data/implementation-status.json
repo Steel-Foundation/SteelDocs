@@ -2,8 +2,8 @@
   "meta": {
     "source": "nightly",
     "steel_version": "0.17.1+mc26.3",
-    "steel_commit": "4e5cb4579d6787c2b8ab5399b27788671c07eb76",
-    "steel_committed_at": "2026-12-01T17:27:09+01:00",
+    "steel_commit": "5f537aa4e14250dc5cfb48370e28692629174cd0",
+    "steel_committed_at": "2026-12-01T18:58:03+01:00",
     "latest_release": "v0.17.1+mc26.3"
   },
   "blocks": {
