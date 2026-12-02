@@ -1,10 +1,7 @@
-import { forwardRef, useImperativeHandle, useEffect, useRef, useMemo } from 'react';
-import type { FC, ReactNode } from 'react';
+import { useEffect, useRef, useMemo } from 'react';
+import type { FC } from 'react';
 
 import * as THREE from 'three';
-
-import { Canvas, useFrame } from '@react-three/fiber';
-import { PerspectiveCamera } from '@react-three/drei';
 import { degToRad } from 'three/src/math/MathUtils.js';
 
 type UniformValue = THREE.IUniform<unknown> | unknown;
@@ -75,12 +72,6 @@ function extendMaterial<T extends THREE.Material = THREE.Material>(
 
   return mat;
 }
-
-const CanvasWrapper: FC<{ children: ReactNode; className?: string }> = ({ children, className }) => (
-  <Canvas dpr={[1, 2]} frameloop="always" className={`w-full h-full relative ${className || ''}`}>
-    {children}
-  </Canvas>
-);
 
 const hexToNormalizedRGB = (hex: string): [number, number, number] => {
   const clean = hex.replace('#', '');
@@ -190,7 +181,7 @@ const Beams: FC<BeamsProps> = ({
   rotation = 0,
   className
 }) => {
-  const meshRef = useRef<THREE.Mesh<THREE.BufferGeometry, THREE.ShaderMaterial>>(null!);
+  const containerRef = useRef<HTMLDivElement>(null);
 
   const beamMaterial = useMemo(
     () =>
@@ -249,17 +240,87 @@ const Beams: FC<BeamsProps> = ({
     [speed, noiseIntensity, scale]
   );
 
-  return (
-    <CanvasWrapper className={className}>
-      <group rotation={[0, 0, degToRad(rotation)]}>
-        <PlaneNoise ref={meshRef} material={beamMaterial} count={beamNumber} width={beamWidth} height={beamHeight} />
-        <DirLight color={lightColor} position={[0, 3, 10]} />
-      </group>
-      <ambientLight intensity={1} />
-      <color attach="background" args={['#000000']} />
-      <PerspectiveCamera makeDefault position={[0, 0, 20]} fov={30} />
-    </CanvasWrapper>
-  );
+  useEffect(() => {
+    const container = containerRef.current;
+    if (!container) return;
+
+    const renderer = new THREE.WebGLRenderer({ antialias: true, powerPreference: 'default' });
+    renderer.toneMapping = THREE.ACESFilmicToneMapping;
+    renderer.setPixelRatio(1);
+    renderer.setClearColor(0x000000, 1);
+    Object.assign(renderer.domElement.style, { width: '100%', height: '100%', display: 'block' });
+    container.appendChild(renderer.domElement);
+
+    const scene = new THREE.Scene();
+    const camera = new THREE.PerspectiveCamera(30, 1, 0.1, 1000);
+    camera.position.set(0, 0, 20);
+
+    scene.add(new THREE.AmbientLight(0xffffff, 1));
+    const dirLight = new THREE.DirectionalLight(lightColor, 1);
+    dirLight.position.set(0, 3, 10);
+
+    const geometry = createStackedPlanesBufferGeometry(beamNumber, beamWidth, beamHeight, 0, 48);
+    const group = new THREE.Group();
+    group.rotation.z = degToRad(rotation);
+    group.add(new THREE.Mesh(geometry, beamMaterial), dirLight);
+    scene.add(group);
+
+    const setSize = () => {
+      const w = container.clientWidth || 1;
+      const h = container.clientHeight || 1;
+      renderer.setSize(w, h, false);
+      camera.aspect = w / h;
+      camera.updateProjectionMatrix();
+    };
+    setSize();
+    const ro = new ResizeObserver(setSize);
+    ro.observe(container);
+
+    const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    let inView = true, disposed = false, raf = 0, lastTime = performance.now(), lastFrame = 0;
+
+    const isActive = () => !disposed && !reducedMotion && !document.hidden && inView;
+    const animate = (now: number) => {
+      if (!isActive()) return (raf = 0);
+      if (now - lastFrame >= 1000 / 30) {
+        lastFrame = now;
+        beamMaterial.uniforms.time.value += 0.1 * Math.min((now - lastTime) / 1000, 0.1);
+        lastTime = now;
+        renderer.render(scene, camera);
+      }
+      raf = requestAnimationFrame(animate);
+    };
+    const sync = () => {
+      if (isActive() && !raf) {
+        lastTime = performance.now();
+        raf = requestAnimationFrame(animate);
+      } else if (!isActive() && raf) {
+        cancelAnimationFrame(raf);
+        raf = 0;
+      }
+    };
+
+    const io = new IntersectionObserver(([e]) => { inView = e?.isIntersecting ?? true; sync(); });
+    io.observe(container);
+    document.addEventListener('visibilitychange', sync);
+
+    renderer.render(scene, camera);
+    if (isActive()) raf = requestAnimationFrame(animate);
+
+    return () => {
+      disposed = true;
+      io.disconnect();
+      document.removeEventListener('visibilitychange', sync);
+      ro.disconnect();
+      cancelAnimationFrame(raf);
+      geometry.dispose();
+      beamMaterial.dispose();
+      renderer.dispose();
+      if (renderer.domElement.parentElement === container) container.removeChild(renderer.domElement);
+    };
+  }, [beamMaterial, beamNumber, beamWidth, beamHeight, lightColor, rotation]);
+
+  return <div ref={containerRef} className={`w-full h-full relative ${className || ''}`} />;
 };
 
 function createStackedPlanesBufferGeometry(
@@ -315,61 +376,5 @@ function createStackedPlanesBufferGeometry(
   geometry.computeVertexNormals();
   return geometry;
 }
-
-const MergedPlanes = forwardRef<
-  THREE.Mesh<THREE.BufferGeometry, THREE.ShaderMaterial>,
-  {
-    material: THREE.ShaderMaterial;
-    width: number;
-    count: number;
-    height: number;
-  }
->(({ material, width, count, height }, ref) => {
-  const mesh = useRef<THREE.Mesh<THREE.BufferGeometry, THREE.ShaderMaterial>>(null!);
-  useImperativeHandle(ref, () => mesh.current);
-  const geometry = useMemo(
-    () => createStackedPlanesBufferGeometry(count, width, height, 0, 100),
-    [count, width, height]
-  );
-  useFrame((_, delta) => {
-    mesh.current.material.uniforms.time.value += 0.1 * delta;
-  });
-  return <mesh ref={mesh} geometry={geometry} material={material} />;
-});
-MergedPlanes.displayName = 'MergedPlanes';
-
-const PlaneNoise = forwardRef<
-  THREE.Mesh<THREE.BufferGeometry, THREE.ShaderMaterial>,
-  {
-    material: THREE.ShaderMaterial;
-    width: number;
-    count: number;
-    height: number;
-  }
->((props, ref) => (
-  <MergedPlanes ref={ref} material={props.material} width={props.width} count={props.count} height={props.height} />
-));
-PlaneNoise.displayName = 'PlaneNoise';
-
-const DirLight: FC<{ position: [number, number, number]; color: string }> = ({ position, color }) => {
-  const dir = useRef<THREE.DirectionalLight>(null!);
-  useEffect(() => {
-    if (!dir.current) return;
-    const cam = dir.current.shadow.camera as THREE.Camera & {
-      top: number;
-      bottom: number;
-      left: number;
-      right: number;
-      far: number;
-    };
-    cam.top = 24;
-    cam.bottom = -24;
-    cam.left = -24;
-    cam.right = 24;
-    cam.far = 64;
-    dir.current.shadow.bias = -0.004;
-  }, []);
-  return <directionalLight ref={dir} color={color} intensity={1} position={position} />;
-};
 
 export default Beams;

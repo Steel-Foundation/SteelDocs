@@ -12,7 +12,7 @@ const { prefix, rotatingTexts } = Astro.props;
 
 <section>
   <RotatingText
-    client:only="react"
+    client:visible
     texts={rotatingTexts}
     splitBy={is_rtl(Astro.currentLocale) ? "words" : "characters"}
     mainClassName=" sm:px-2 md:px-3 bg-amber-400 overflow-hidden text-black font-bold py-0.5 sm:py-1 md:py-2 justify-center"

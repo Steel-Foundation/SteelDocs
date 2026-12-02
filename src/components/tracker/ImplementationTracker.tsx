@@ -80,41 +80,26 @@ type StatusFilter = "all" | "complete" | "partial" | "unimplemented";
 type ProgressMetric = "surface" | "classes";
 
 async function iterIssues(pages: number, data: ImplementationData) {
+  const groups = [data.items, data.entities, data.blocks, data.commands].map((group, idx) => ({
+    group,
+    matchers: Object.keys(group).map((name) => [name, new RegExp(`${idx === 3 ? "\\B" : "\\b"}${name.toLowerCase()}\\b`)] as const),
+  }));
+
   for (let i = 0; i < pages; i++) {
-    await fetch(`https://api.github.com/repos/Steel-Foundation/SteelMC/issues?per_page=100&page=${i + 1}`, {
+    const json: GHIssues[] = await fetch(`https://api.github.com/repos/Steel-Foundation/SteelMC/issues?per_page=100&page=${i + 1}`, {
       headers: { "accept": "application/vnd.github.text+json" }
-    })
-      .then((r) => r.json())
-      .then((json: GHIssues[]) => {
-        Object.values(json).forEach((pr) => {
-
-          const iter = (group: Record<string, ClassGroup>, use_slash_regex: boolean) => Object.keys(group).forEach((name) => {
-            const regex = use_slash_regex ? new RegExp(`\\B${name.toLowerCase()}\\b`) : new RegExp(`\\b${name.toLowerCase()}\\b`);
-            if (regex.test(pr.title.toLowerCase()) || (pr.body_text && regex.test(pr.body_text.toLowerCase()))) {
-              if (!pr.pull_request) {
-                if (group[name].issues) {
-                  group[name].issues.push({ title: pr.title, html_url: pr.html_url } as GHIssues);
-                  return;
-                }
-                group[name].issues = [{ title: pr.title, html_url: pr.html_url } as GHIssues];
-                return;
-              }
-              if (group[name].prs) {
-                group[name].prs.push({ title: pr.title, html_url: pr.html_url } as GHIssues);
-                return;
-              }
-              group[name].prs = [{ title: pr.title, html_url: pr.html_url } as GHIssues];
-            }
-          });
-
-          iter(data.items, false);
-          iter(data.entities, false);
-          iter(data.blocks, false);
-          iter(data.commands, true);
-        });
-      });
+    }).then((r) => r.json());
+    for (const pr of Object.values(json)) {
+      const title = pr.title.toLowerCase(), body = pr.body_text?.toLowerCase();
+      for (const { group, matchers } of groups) {
+        for (const [name, regex] of matchers) {
+          if (regex.test(title) || (body && regex.test(body))) {
+            (group[name][pr.pull_request ? "prs" : "issues"] ??= []).push({ title: pr.title, html_url: pr.html_url } as GHIssues);
+          }
+        }
+      }
+    }
   }
-  return;
 }
 
 export default function ImplementationTracker() {
