@@ -12,28 +12,36 @@
 /* BlockFont by Filou: https://github.com/filsin/blockfont */
 @font-face {
   font-family: "Minecraft";
-  src: url("/fonts/latin/BlockFont-Regular.woff") format("woff");
+  src:
+    url("/fonts/latin/BlockFont-Regular.woff") format("woff"),
+    url("/fonts/latin/BlockFont-Regular.ttf") format("truetype");
   font-weight: 400;
   font-style: normal;
 }
 
 @font-face {
   font-family: "Minecraft";
-  src: url("/fonts/latin/BlockFont-Italic.woff") format("woff");
+  src:
+    url("/fonts/latin/BlockFont-Italic.woff") format("woff"),
+    url("/fonts/latin/BlockFont-Italic.ttf") format("truetype");
   font-weight: 400;
   font-style: italic;
 }
 
 @font-face {
   font-family: "Minecraft";
-  src: url("/fonts/latin/BlockFont-Bold.woff") format("woff");
+  src:
+    url("/fonts/latin/BlockFont-Bold.woff") format("woff"),
+    url("/fonts/latin/BlockFont-Bold.ttf") format("truetype");
   font-weight: 700;
   font-style: normal;
 }
 
 @font-face {
   font-family: "Minecraft";
-  src: url("/fonts/latin/BlockFont-BoldItalic.woff") format("woff");
+  src:
+    url("/fonts/latin/BlockFont-BoldItalic.woff") format("woff"),
+    url("/fonts/latin/BlockFont-BoldItalic.ttf") format("truetype");
   font-weight: 700;
   font-style: italic;
 }
