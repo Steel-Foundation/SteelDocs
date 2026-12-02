@@ -1,9 +1,6 @@
 import * as React from 'react';
 import { useEffect, useRef } from 'react';
 
-import * as THREE from 'three';
-import type { EffectComposer, Effect } from 'postprocessing';
-
 type PixelBlastVariant = 'square' | 'circle' | 'triangle' | 'diamond';
 
 
@@ -47,12 +44,13 @@ const SHAPE_MAP: Record<PixelBlastVariant, number> = {
   diamond: 3
 };
 
-const VERTEX_SRC = `
+const VERTEX_SRC = `#version 300 es
+in vec2 position;
 void main() {
-  gl_Position = vec4(position, 1.0);
+  gl_Position = vec4(position, 0.0, 1.0);
 }
 `;
-const FRAGMENT_SRC = `
+const FRAGMENT_SRC = `#version 300 es
 precision highp float;
 
 uniform vec3  uColor;
@@ -196,6 +194,23 @@ void main(){
 
 
 
+function hexToLinearRGB(hex: string): [number, number, number] {
+  const clean = hex.replace('#', '');
+  const toLinear = (c: number) => (c <= 0.04045 ? c / 12.92 : Math.pow((c + 0.055) / 1.055, 2.4));
+  return [
+    toLinear(parseInt(clean.slice(0, 2), 16) / 255),
+    toLinear(parseInt(clean.slice(2, 4), 16) / 255),
+    toLinear(parseInt(clean.slice(4, 6), 16) / 255),
+  ];
+}
+
+function compileShader(gl: WebGL2RenderingContext, type: number, src: string): WebGLShader {
+  const shader = gl.createShader(type)!;
+  gl.shaderSource(shader, src);
+  gl.compileShader(shader);
+  return shader;
+}
+
 const PixelBlast: React.FC<PixelBlastProps> = ({
   variant = 'square',
   pixelSize = 3,
@@ -206,183 +221,125 @@ const PixelBlast: React.FC<PixelBlastProps> = ({
   patternScale = 2,
   patternDensity = 1,
   liquid = false,
-  liquidStrength = 0.1,
-  liquidRadius = 1,
   pixelSizeJitter = 0,
-  enableRipples = true,
-  rippleIntensityScale = 1,
-  rippleThickness = 0.1,
-  rippleSpeed = 0.3,
-  liquidWobbleSpeed = 4.5,
   autoPauseOffscreen = true,
   speed = 0.5,
   transparent = true,
   edgeFade = 0.5,
-  noiseAmount = 0
 }) => {
   const containerRef = useRef<HTMLDivElement | null>(null);
-  const visibilityRef = useRef({ visible: true });
   const speedRef = useRef(speed);
-
-  const threeRef = useRef<{
-    renderer: THREE.WebGLRenderer;
-    scene: THREE.Scene;
-    camera: THREE.OrthographicCamera;
-    material: THREE.ShaderMaterial;
-    clock: THREE.Clock;
-    uniforms: {
-      uResolution: { value: THREE.Vector2 };
-      uTime: { value: number };
-      uColor: { value: THREE.Color };
-      uShapeType: { value: number };
-      uPixelSize: { value: number };
-      uScale: { value: number };
-      uDensity: { value: number };
-      uPixelJitter: { value: number };
-      uEdgeFade: { value: number };
-    };
-    resizeObserver?: ResizeObserver;
-    raf?: number;
-    quad?: THREE.Mesh<THREE.PlaneGeometry, THREE.ShaderMaterial>;
-    timeOffset?: number;
-    composer?: EffectComposer;
+  const stateRef = useRef<{
+    canvas: HTMLCanvasElement;
+    updateUniforms: () => void;
+    resizeObserver: ResizeObserver;
+    raf: number;
   } | null>(null);
+
+  const propsRef = useRef({ variant, pixelSize, color, patternScale, patternDensity, pixelSizeJitter, edgeFade });
+  propsRef.current = { variant, pixelSize, color, patternScale, patternDensity, pixelSizeJitter, edgeFade };
+
   useEffect(() => {
     speedRef.current = speed;
   }, [speed]);
 
-  // Reinit effect — only runs when props that require full renderer recreation change
   useEffect(() => {
     const container = containerRef.current;
     if (!container) return;
 
-    if (threeRef.current) {
-      const t = threeRef.current;
-      t.resizeObserver?.disconnect();
-      cancelAnimationFrame(t.raf!);
-      t.quad?.geometry.dispose();
-      t.material.dispose();
-      t.composer?.dispose();
-      t.renderer.dispose();
-      if (t.renderer.domElement.parentElement === container) container.removeChild(t.renderer.domElement);
-      threeRef.current = null;
+    const canvas = document.createElement('canvas');
+    canvas.style.width = '100%';
+    canvas.style.height = '100%';
+    canvas.style.display = 'block';
+    canvas.style.imageRendering = 'pixelated';
+
+    const gl = canvas.getContext('webgl2', { antialias: false, alpha: true, powerPreference: 'default' });
+    if (!gl) return;
+    container.appendChild(canvas);
+
+    const vs = compileShader(gl, gl.VERTEX_SHADER, VERTEX_SRC);
+    const fs = compileShader(gl, gl.FRAGMENT_SHADER, FRAGMENT_SRC);
+    const program = gl.createProgram()!;
+    gl.attachShader(program, vs);
+    gl.attachShader(program, fs);
+    gl.linkProgram(program);
+    gl.useProgram(program);
+
+    const buf = gl.createBuffer()!;
+    gl.bindBuffer(gl.ARRAY_BUFFER, buf);
+    gl.bufferData(gl.ARRAY_BUFFER, new Float32Array([-1, -1, 1, -1, -1, 1, -1, 1, 1, -1, 1, 1]), gl.STATIC_DRAW);
+    const posLoc = gl.getAttribLocation(program, 'position');
+    gl.enableVertexAttribArray(posLoc);
+    gl.vertexAttribPointer(posLoc, 2, gl.FLOAT, false, 0, 0);
+
+    gl.enable(gl.BLEND);
+    gl.blendFuncSeparate(gl.SRC_ALPHA, gl.ONE_MINUS_SRC_ALPHA, gl.ONE, gl.ONE_MINUS_SRC_ALPHA);
+    gl.clearColor(0, 0, 0, transparent ? 0 : 1);
+
+    const u: Record<string, WebGLUniformLocation | null> = {};
+    for (const name of ['uResolution', 'uTime', 'uColor', 'uShapeType', 'uPixelSize', 'uScale', 'uDensity', 'uPixelJitter', 'uEdgeFade']) {
+      u[name] = gl.getUniformLocation(program, name);
     }
 
-    let disposed = false;
+    const getScale = () => {
+      const p = propsRef.current;
+      return p.variant === 'square' && p.pixelSizeJitter === 0 && p.pixelSize >= 2 ? p.pixelSize : 1;
+    };
 
-    const canvas = document.createElement('canvas');
-    const renderer = new THREE.WebGLRenderer({
-      canvas,
-      antialias: false,
-      alpha: true,
-      powerPreference: 'default'
-    });
-    renderer.domElement.style.width = '100%';
-    renderer.domElement.style.height = '100%';
-    renderer.setPixelRatio(1);
-    container.appendChild(renderer.domElement);
-    if (transparent) renderer.setClearAlpha(0);
-    else renderer.setClearColor(0x000000, 1);
-    const uniforms = {
-      uResolution: { value: new THREE.Vector2(0, 0) },
-      uTime: { value: 0 },
-      uColor: { value: new THREE.Color(color) },
-      uShapeType: { value: SHAPE_MAP[variant] ?? 0 },
-      uPixelSize: { value: pixelSize * renderer.getPixelRatio() },
-      uScale: { value: patternScale },
-      uDensity: { value: patternDensity },
-      uPixelJitter: { value: pixelSizeJitter },
-      uEdgeFade: { value: edgeFade }
+    const updateUniforms = () => {
+      const p = propsRef.current;
+      const [r, g, b] = hexToLinearRGB(p.color);
+      gl.uniform3f(u.uColor, r, g, b);
+      gl.uniform1i(u.uShapeType, SHAPE_MAP[p.variant] ?? 0);
+      gl.uniform1f(u.uPixelSize, p.pixelSize / getScale());
+      gl.uniform1f(u.uScale, p.patternScale);
+      gl.uniform1f(u.uDensity, p.patternDensity);
+      gl.uniform1f(u.uPixelJitter, p.pixelSizeJitter);
+      gl.uniform1f(u.uEdgeFade, p.edgeFade);
     };
-    const scene = new THREE.Scene();
-    const camera = new THREE.OrthographicCamera(-1, 1, 1, -1, 0, 1);
-    const material = new THREE.ShaderMaterial({
-      vertexShader: VERTEX_SRC,
-      fragmentShader: FRAGMENT_SRC,
-      uniforms,
-      transparent: true,
-      depthTest: false,
-      depthWrite: false,
-      glslVersion: THREE.GLSL3
-    });
-    const quadGeom = new THREE.PlaneGeometry(2, 2);
-    const quad = new THREE.Mesh(quadGeom, material);
-    scene.add(quad);
-    const clock = new THREE.Clock();
+
     const setSize = () => {
-      const w = container.clientWidth || 1;
-      const h = container.clientHeight || 1;
-      renderer.setSize(w, h, false);
-      uniforms.uResolution.value.set(renderer.domElement.width, renderer.domElement.height);
-      if (threeRef.current?.composer)
-        threeRef.current.composer.setSize(renderer.domElement.width, renderer.domElement.height);
-      uniforms.uPixelSize.value = pixelSize * renderer.getPixelRatio();
+      const scale = getScale();
+      const w = Math.max(1, Math.ceil((container.clientWidth || 1) / scale));
+      const h = Math.max(1, Math.ceil((container.clientHeight || 1) / scale));
+      canvas.width = w;
+      canvas.height = h;
+      gl.viewport(0, 0, w, h);
+      gl.uniform2f(u.uResolution, w, h);
     };
+
+    updateUniforms();
     setSize();
     const ro = new ResizeObserver(setSize);
     ro.observe(container);
-    const randomFloat = (): number => {
-      if (typeof window !== 'undefined' && window.crypto?.getRandomValues) {
+
+    const randomFloat = () => {
+      if (window.crypto?.getRandomValues) {
         const u32 = new Uint32Array(1);
         window.crypto.getRandomValues(u32);
         return u32[0] / 0xffffffff;
       }
       return Math.random();
     };
-    let composer: EffectComposer | undefined;
     const timeOffset = randomFloat() * 1000;
-
-    if (noiseAmount > 0) {
-      import('postprocessing').then(({ EffectComposer: EC, EffectPass, RenderPass, Effect: PostEffect }) => {
-        if (disposed) return;
-        const c = new EC(renderer);
-        c.addPass(new RenderPass(scene, camera));
-        const noiseEffect = new PostEffect(
-          'NoiseEffect',
-          `uniform float uTime; uniform float uAmount; float hash(vec2 p){ return fract(sin(dot(p, vec2(127.1,311.7))) * 43758.5453);} void mainUv(inout vec2 uv){} void mainImage(const in vec4 inputColor,const in vec2 uv,out vec4 outputColor){ float n=hash(floor(uv*vec2(1920.0,1080.0))+floor(uTime*60.0)); float g=(n-0.5)*uAmount; outputColor=inputColor+vec4(vec3(g),0.0);} `,
-          {
-            uniforms: new Map<string, THREE.Uniform>([
-              ['uTime', new THREE.Uniform(0)],
-              ['uAmount', new THREE.Uniform(noiseAmount)]
-            ])
-          }
-        );
-        const noisePass = new EffectPass(camera, noiseEffect);
-        noisePass.renderToScreen = true;
-        c.passes.forEach(p => {
-          (p as { renderToScreen?: boolean }).renderToScreen = false;
-        });
-        c.addPass(noisePass);
-        c.setSize(renderer.domElement.width, renderer.domElement.height);
-        composer = c;
-        if (threeRef.current) threeRef.current.composer = c;
-      });
-    }
-
+    const startTime = performance.now();
     const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-    let isIntersecting = true;
-    let lastFrame = 0;
     const FRAME_INTERVAL = 1000 / 30;
+    let isIntersecting = true;
+    let disposed = false;
+    let lastFrame = 0;
 
     const renderFrame = () => {
-      uniforms.uTime.value = timeOffset + clock.getElapsedTime() * speedRef.current;
-      if (composer) {
-        composer.passes.forEach(p => {
-          const pass = p as { effects?: Array<Effect & { uniforms: Map<string, THREE.Uniform> }> };
-          pass.effects?.forEach(eff => {
-            const timeUniform = eff.uniforms?.get('uTime');
-            if (timeUniform) timeUniform.value = uniforms.uTime.value;
-          });
-        });
-        composer.render();
-      } else renderer.render(scene, camera);
+      gl.uniform1f(u.uTime, timeOffset + ((performance.now() - startTime) / 1000) * speedRef.current);
+      gl.clear(gl.COLOR_BUFFER_BIT);
+      gl.drawArrays(gl.TRIANGLES, 0, 6);
     };
 
     const isActive = () => !disposed && !reducedMotion && !document.hidden && (!autoPauseOffscreen || isIntersecting);
 
     const animate = (now: number) => {
       if (!isActive()) {
-        if (threeRef.current) threeRef.current.raf = 0;
+        if (stateRef.current) stateRef.current.raf = 0;
         return;
       }
       if (now - lastFrame >= FRAME_INTERVAL) {
@@ -390,21 +347,20 @@ const PixelBlast: React.FC<PixelBlastProps> = ({
         renderFrame();
       }
       const nextRaf = requestAnimationFrame(animate);
-      if (threeRef.current) threeRef.current.raf = nextRaf;
+      if (stateRef.current) stateRef.current.raf = nextRaf;
     };
 
     const syncPlayback = () => {
-      const t = threeRef.current;
-      if (!t) return;
-      visibilityRef.current.visible = isActive();
+      const s = stateRef.current;
+      if (!s) return;
       if (isActive()) {
-        if (!t.raf) {
+        if (!s.raf) {
           lastFrame = 0;
-          t.raf = requestAnimationFrame(animate);
+          s.raf = requestAnimationFrame(animate);
         }
-      } else if (t.raf) {
-        cancelAnimationFrame(t.raf);
-        t.raf = 0;
+      } else if (s.raf) {
+        cancelAnimationFrame(s.raf);
+        s.raf = 0;
       }
     };
 
@@ -418,53 +374,35 @@ const PixelBlast: React.FC<PixelBlastProps> = ({
     document.addEventListener('visibilitychange', syncPlayback);
 
     renderFrame();
-    const raf = isActive() ? requestAnimationFrame(animate) : 0;
-    threeRef.current = {
-      renderer,
-      scene,
-      camera,
-      material,
-      clock,
-      uniforms,
+    stateRef.current = {
+      canvas,
+      updateUniforms,
       resizeObserver: ro,
-      raf,
-      quad,
-      timeOffset,
-      composer,
+      raf: isActive() ? requestAnimationFrame(animate) : 0,
     };
 
     return () => {
       disposed = true;
       io?.disconnect();
       document.removeEventListener('visibilitychange', syncPlayback);
-      if (!threeRef.current) return;
-      const t = threeRef.current;
-      t.resizeObserver?.disconnect();
-      cancelAnimationFrame(t.raf!);
-      t.quad?.geometry.dispose();
-      t.material.dispose();
-      t.composer?.dispose();
-      t.renderer.dispose();
-      if (t.renderer.domElement.parentElement === container) container.removeChild(t.renderer.domElement);
-      threeRef.current = null;
+      const s = stateRef.current;
+      if (s) {
+        s.resizeObserver.disconnect();
+        cancelAnimationFrame(s.raf);
+        gl.deleteBuffer(buf);
+        gl.deleteProgram(program);
+        gl.deleteShader(vs);
+        gl.deleteShader(fs);
+        if (s.canvas.parentElement === container) container.removeChild(s.canvas);
+        stateRef.current = null;
+      }
     };
   // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [antialias, liquid, noiseAmount, autoPauseOffscreen]);
+  }, [antialias, liquid, autoPauseOffscreen, transparent]);
 
-  // Uniforms effect — updates shader uniforms without recreating the renderer
   useEffect(() => {
-    if (!threeRef.current) return;
-    const t = threeRef.current;
-    t.uniforms.uShapeType.value = SHAPE_MAP[variant] ?? 0;
-    t.uniforms.uPixelSize.value = pixelSize * t.renderer.getPixelRatio();
-    t.uniforms.uColor.value.set(color);
-    t.uniforms.uScale.value = patternScale;
-    t.uniforms.uDensity.value = patternDensity;
-    t.uniforms.uPixelJitter.value = pixelSizeJitter;
-    t.uniforms.uEdgeFade.value = edgeFade;
-    if (transparent) t.renderer.setClearAlpha(0);
-    else t.renderer.setClearColor(0x000000, 1);
-  }, [variant, pixelSize, color, patternScale, patternDensity, pixelSizeJitter, edgeFade, transparent]);
+    stateRef.current?.updateUniforms();
+  }, [variant, pixelSize, color, patternScale, patternDensity, pixelSizeJitter, edgeFade]);
 
   return (
     <div
