@@ -2,8 +2,8 @@
   "meta": {
     "source": "nightly",
     "steel_version": "0.17.1+mc26.3",
-    "steel_commit": "8a38d2fa4283946151961f156905299dcfc0b1f4",
-    "steel_committed_at": "2026-12-02T20:42:40+01:00",
+    "steel_commit": "d51c4aea88318fa1272e32b6481026dc2706cf5b",
+    "steel_committed_at": "2026-12-02T22:07:44+01:00",
     "latest_release": "v0.17.1+mc26.3"
   },
   "blocks": {
@@ -7988,9 +7988,7 @@
     },
     "BlockDisplay": {
       "implemented": true,
-      "todos": [
-        "Support compact default states and the property fallback from BlockState.CODEC"
-      ],
+      "todos": [],
       "entries": [
         "block_display"
       ],
