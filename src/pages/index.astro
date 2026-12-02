@@ -4,6 +4,8 @@ import Hero from "@/components/sections/Hero.astro";
 import ChooseDocs from "@/components/sections/ChooseDocs.astro";
 import Community from "@/components/sections/Community.astro";
 import FooterStatus from "@/components/sections/FooterStatus.astro";
+import adminImage from "@/assets/admin.png";
+import devImage from "@/assets/contributor.png";
 import { t as tBase, tArr } from "@/lib/utils";
 function t(key: string): string {return tBase(Astro, key)}
 ---
@@ -27,11 +29,11 @@ function t(key: string): string {return tBase(Astro, key)}
         sectionTitle={t("index.chooseDocs.title")}
         sectionDescription={t("index.chooseDocs.description")}
         adminHref="./getting-started/installation/"
-        adminImage="/admin.png"
+        adminImage={adminImage}
         adminImageAlt={t("index.chooseDocs.adminImageAlt")}
         adminLabel={t("index.chooseDocs.adminLabel")}
         devHref="./for-developers/start-contributing/"
-        devImage="/contributor.png"
+        devImage={devImage}
         devImageAlt={t("index.chooseDocs.devImageAlt")}
         devLabel={t("index.chooseDocs.devLabel")}
       />

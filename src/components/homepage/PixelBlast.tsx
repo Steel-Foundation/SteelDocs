@@ -2,7 +2,7 @@ import * as React from 'react';
 import { useEffect, useRef } from 'react';
 
 import * as THREE from 'three';
-import { EffectComposer, EffectPass, RenderPass, Effect } from 'postprocessing';
+import type { EffectComposer, Effect } from 'postprocessing';
 
 type PixelBlastVariant = 'square' | 'circle' | 'triangle' | 'diamond';
 
@@ -268,16 +268,18 @@ const PixelBlast: React.FC<PixelBlastProps> = ({
       threeRef.current = null;
     }
 
+    let disposed = false;
+
     const canvas = document.createElement('canvas');
     const renderer = new THREE.WebGLRenderer({
       canvas,
-      antialias,
+      antialias: false,
       alpha: true,
-      powerPreference: 'high-performance'
+      powerPreference: 'default'
     });
     renderer.domElement.style.width = '100%';
     renderer.domElement.style.height = '100%';
-    renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
+    renderer.setPixelRatio(1);
     container.appendChild(renderer.domElement);
     if (transparent) renderer.setClearAlpha(0);
     else renderer.setClearColor(0x000000, 1);
@@ -331,54 +333,92 @@ const PixelBlast: React.FC<PixelBlastProps> = ({
     const timeOffset = randomFloat() * 1000;
 
     if (noiseAmount > 0) {
-      if (!composer) {
-        composer = new EffectComposer(renderer);
-        composer.addPass(new RenderPass(scene, camera));
-      }
-      const noiseEffect = new Effect(
-        'NoiseEffect',
-        `uniform float uTime; uniform float uAmount; float hash(vec2 p){ return fract(sin(dot(p, vec2(127.1,311.7))) * 43758.5453);} void mainUv(inout vec2 uv){} void mainImage(const in vec4 inputColor,const in vec2 uv,out vec4 outputColor){ float n=hash(floor(uv*vec2(1920.0,1080.0))+floor(uTime*60.0)); float g=(n-0.5)*uAmount; outputColor=inputColor+vec4(vec3(g),0.0);} `,
-        {
-          uniforms: new Map<string, THREE.Uniform>([
-            ['uTime', new THREE.Uniform(0)],
-            ['uAmount', new THREE.Uniform(noiseAmount)]
-          ])
-        }
-      );
-      const noisePass = new EffectPass(camera, noiseEffect);
-      noisePass.renderToScreen = true;
-      if (composer && composer.passes.length > 0) {
-        composer.passes.forEach(p => {
-          const pass = p as { renderToScreen?: boolean };
-          pass.renderToScreen = false;
+      import('postprocessing').then(({ EffectComposer: EC, EffectPass, RenderPass, Effect: PostEffect }) => {
+        if (disposed) return;
+        const c = new EC(renderer);
+        c.addPass(new RenderPass(scene, camera));
+        const noiseEffect = new PostEffect(
+          'NoiseEffect',
+          `uniform float uTime; uniform float uAmount; float hash(vec2 p){ return fract(sin(dot(p, vec2(127.1,311.7))) * 43758.5453);} void mainUv(inout vec2 uv){} void mainImage(const in vec4 inputColor,const in vec2 uv,out vec4 outputColor){ float n=hash(floor(uv*vec2(1920.0,1080.0))+floor(uTime*60.0)); float g=(n-0.5)*uAmount; outputColor=inputColor+vec4(vec3(g),0.0);} `,
+          {
+            uniforms: new Map<string, THREE.Uniform>([
+              ['uTime', new THREE.Uniform(0)],
+              ['uAmount', new THREE.Uniform(noiseAmount)]
+            ])
+          }
+        );
+        const noisePass = new EffectPass(camera, noiseEffect);
+        noisePass.renderToScreen = true;
+        c.passes.forEach(p => {
+          (p as { renderToScreen?: boolean }).renderToScreen = false;
         });
-      }
-      composer.addPass(noisePass);
+        c.addPass(noisePass);
+        c.setSize(renderer.domElement.width, renderer.domElement.height);
+        composer = c;
+        if (threeRef.current) threeRef.current.composer = c;
+      });
     }
-    if (composer) composer.setSize(renderer.domElement.width, renderer.domElement.height);
 
-    let raf = 0;
-    const animate = () => {
-      if (autoPauseOffscreen && !visibilityRef.current.visible) {
-        raf = requestAnimationFrame(animate);
-        return;
-      }
+    const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    let isIntersecting = true;
+    let lastFrame = 0;
+    const FRAME_INTERVAL = 1000 / 30;
+
+    const renderFrame = () => {
       uniforms.uTime.value = timeOffset + clock.getElapsedTime() * speedRef.current;
       if (composer) {
         composer.passes.forEach(p => {
           const pass = p as { effects?: Array<Effect & { uniforms: Map<string, THREE.Uniform> }> };
-          if (pass.effects) {
-            pass.effects.forEach(eff => {
-              const timeUniform = eff.uniforms?.get('uTime');
-              if (timeUniform) timeUniform.value = uniforms.uTime.value;
-            });
-          }
+          pass.effects?.forEach(eff => {
+            const timeUniform = eff.uniforms?.get('uTime');
+            if (timeUniform) timeUniform.value = uniforms.uTime.value;
+          });
         });
         composer.render();
       } else renderer.render(scene, camera);
-      raf = requestAnimationFrame(animate);
     };
-    raf = requestAnimationFrame(animate);
+
+    const isActive = () => !disposed && !reducedMotion && !document.hidden && (!autoPauseOffscreen || isIntersecting);
+
+    const animate = (now: number) => {
+      if (!isActive()) {
+        if (threeRef.current) threeRef.current.raf = 0;
+        return;
+      }
+      if (now - lastFrame >= FRAME_INTERVAL) {
+        lastFrame = now;
+        renderFrame();
+      }
+      const nextRaf = requestAnimationFrame(animate);
+      if (threeRef.current) threeRef.current.raf = nextRaf;
+    };
+
+    const syncPlayback = () => {
+      const t = threeRef.current;
+      if (!t) return;
+      visibilityRef.current.visible = isActive();
+      if (isActive()) {
+        if (!t.raf) {
+          lastFrame = 0;
+          t.raf = requestAnimationFrame(animate);
+        }
+      } else if (t.raf) {
+        cancelAnimationFrame(t.raf);
+        t.raf = 0;
+      }
+    };
+
+    const io = autoPauseOffscreen
+      ? new IntersectionObserver(([entry]) => {
+          isIntersecting = entry?.isIntersecting ?? true;
+          syncPlayback();
+        })
+      : undefined;
+    io?.observe(container);
+    document.addEventListener('visibilitychange', syncPlayback);
+
+    renderFrame();
+    const raf = isActive() ? requestAnimationFrame(animate) : 0;
     threeRef.current = {
       renderer,
       scene,
@@ -394,6 +434,9 @@ const PixelBlast: React.FC<PixelBlastProps> = ({
     };
 
     return () => {
+      disposed = true;
+      io?.disconnect();
+      document.removeEventListener('visibilitychange', syncPlayback);
       if (!threeRef.current) return;
       const t = threeRef.current;
       t.resizeObserver?.disconnect();
@@ -406,7 +449,7 @@ const PixelBlast: React.FC<PixelBlastProps> = ({
       threeRef.current = null;
     };
   // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [antialias, liquid, noiseAmount]);
+  }, [antialias, liquid, noiseAmount, autoPauseOffscreen]);
 
   // Uniforms effect — updates shader uniforms without recreating the renderer
   useEffect(() => {

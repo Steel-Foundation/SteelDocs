@@ -1,4 +1,4 @@
-import { forwardRef, useImperativeHandle, useEffect, useRef, useMemo } from 'react';
+import { forwardRef, useImperativeHandle, useEffect, useRef, useMemo, useState } from 'react';
 import type { FC, ReactNode } from 'react';
 
 import * as THREE from 'three';
@@ -76,11 +76,39 @@ function extendMaterial<T extends THREE.Material = THREE.Material>(
   return mat;
 }
 
-const CanvasWrapper: FC<{ children: ReactNode; className?: string }> = ({ children, className }) => (
-  <Canvas dpr={[1, 2]} frameloop="always" className={`w-full h-full relative ${className || ''}`}>
-    {children}
-  </Canvas>
-);
+const CanvasWrapper: FC<{ children: ReactNode; className?: string }> = ({ children, className }) => {
+  const containerRef = useRef<HTMLDivElement>(null);
+  const [active, setActive] = useState(
+    () => typeof window === 'undefined' || !window.matchMedia('(prefers-reduced-motion: reduce)').matches
+  );
+
+  useEffect(() => {
+    const el = containerRef.current;
+    if (!el) return;
+    const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    let inView = true;
+    const sync = () => setActive(!reduced && !document.hidden && inView);
+    const io = new IntersectionObserver(([entry]) => {
+      inView = entry?.isIntersecting ?? true;
+      sync();
+    });
+    io.observe(el);
+    document.addEventListener('visibilitychange', sync);
+    sync();
+    return () => {
+      io.disconnect();
+      document.removeEventListener('visibilitychange', sync);
+    };
+  }, []);
+
+  return (
+    <div ref={containerRef} className={`w-full h-full relative ${className || ''}`}>
+      <Canvas dpr={[1, 1.5]} gl={{ powerPreference: 'default' }} frameloop={active ? 'always' : 'demand'}>
+        {children}
+      </Canvas>
+    </div>
+  );
+};
 
 const hexToNormalizedRGB = (hex: string): [number, number, number] => {
   const clean = hex.replace('#', '');
