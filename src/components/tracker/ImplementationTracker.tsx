@@ -80,39 +80,25 @@ type StatusFilter = "all" | "complete" | "partial" | "unimplemented";
 type ProgressMetric = "surface" | "classes";
 
 async function iterIssues(pages: number, data: ImplementationData) {
-  const groups = [
-    { group: data.items, slash: false },
-    { group: data.entities, slash: false },
-    { group: data.blocks, slash: false },
-    { group: data.commands, slash: true },
-  ].map(({ group, slash }) => ({
+  const groups = [data.items, data.entities, data.blocks, data.commands].map((group, idx) => ({
     group,
-    matchers: Object.keys(group).map((name) => ({
-      name,
-      regex: new RegExp(`${slash ? "\\B" : "\\b"}${name.toLowerCase()}\\b`),
-    })),
+    matchers: Object.keys(group).map((name) => [name, new RegExp(`${idx === 3 ? "\\B" : "\\b"}${name.toLowerCase()}\\b`)] as const),
   }));
 
   for (let i = 0; i < pages; i++) {
-    await fetch(`https://api.github.com/repos/Steel-Foundation/SteelMC/issues?per_page=100&page=${i + 1}`, {
+    const json: GHIssues[] = await fetch(`https://api.github.com/repos/Steel-Foundation/SteelMC/issues?per_page=100&page=${i + 1}`, {
       headers: { "accept": "application/vnd.github.text+json" }
-    })
-      .then((r) => r.json())
-      .then((json: GHIssues[]) => {
-        Object.values(json).forEach((pr) => {
-          const title = pr.title.toLowerCase();
-          const body = pr.body_text?.toLowerCase();
-          for (const { group, matchers } of groups) {
-            for (const { name, regex } of matchers) {
-              if (regex.test(title) || (body && regex.test(body))) {
-                const entry = { title: pr.title, html_url: pr.html_url } as GHIssues;
-                const key = pr.pull_request ? "prs" : "issues";
-                (group[name][key] ??= []).push(entry);
-              }
-            }
+    }).then((r) => r.json());
+    for (const pr of Object.values(json)) {
+      const title = pr.title.toLowerCase(), body = pr.body_text?.toLowerCase();
+      for (const { group, matchers } of groups) {
+        for (const [name, regex] of matchers) {
+          if (regex.test(title) || (body && regex.test(body))) {
+            (group[name][pr.pull_request ? "prs" : "issues"] ??= []).push({ title: pr.title, html_url: pr.html_url } as GHIssues);
           }
-        });
-      });
+        }
+      }
+    }
   }
 }
 

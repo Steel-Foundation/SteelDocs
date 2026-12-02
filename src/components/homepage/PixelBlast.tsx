@@ -194,22 +194,7 @@ void main(){
 
 
 
-function hexToLinearRGB(hex: string): [number, number, number] {
-  const clean = hex.replace('#', '');
-  const toLinear = (c: number) => (c <= 0.04045 ? c / 12.92 : Math.pow((c + 0.055) / 1.055, 2.4));
-  return [
-    toLinear(parseInt(clean.slice(0, 2), 16) / 255),
-    toLinear(parseInt(clean.slice(2, 4), 16) / 255),
-    toLinear(parseInt(clean.slice(4, 6), 16) / 255),
-  ];
-}
-
-function compileShader(gl: WebGL2RenderingContext, type: number, src: string): WebGLShader {
-  const shader = gl.createShader(type)!;
-  gl.shaderSource(shader, src);
-  gl.compileShader(shader);
-  return shader;
-}
+const toLinear = (c: number) => (c <= 0.04045 ? c / 12.92 : Math.pow((c + 0.055) / 1.055, 2.4));
 
 const PixelBlast: React.FC<PixelBlastProps> = ({
   variant = 'square',
@@ -229,36 +214,29 @@ const PixelBlast: React.FC<PixelBlastProps> = ({
 }) => {
   const containerRef = useRef<HTMLDivElement | null>(null);
   const speedRef = useRef(speed);
-  const stateRef = useRef<{
-    canvas: HTMLCanvasElement;
-    updateUniforms: () => void;
-    resizeObserver: ResizeObserver;
-    raf: number;
-  } | null>(null);
-
+  const updateRef = useRef<(() => void) | null>(null);
   const propsRef = useRef({ variant, pixelSize, color, patternScale, patternDensity, pixelSizeJitter, edgeFade });
   propsRef.current = { variant, pixelSize, color, patternScale, patternDensity, pixelSizeJitter, edgeFade };
-
-  useEffect(() => {
-    speedRef.current = speed;
-  }, [speed]);
+  speedRef.current = speed;
 
   useEffect(() => {
     const container = containerRef.current;
     if (!container) return;
 
     const canvas = document.createElement('canvas');
-    canvas.style.width = '100%';
-    canvas.style.height = '100%';
-    canvas.style.display = 'block';
-    canvas.style.imageRendering = 'pixelated';
-
+    Object.assign(canvas.style, { width: '100%', height: '100%', display: 'block', imageRendering: 'pixelated' });
     const gl = canvas.getContext('webgl2', { antialias: false, alpha: true, powerPreference: 'default' });
     if (!gl) return;
     container.appendChild(canvas);
 
-    const vs = compileShader(gl, gl.VERTEX_SHADER, VERTEX_SRC);
-    const fs = compileShader(gl, gl.FRAGMENT_SHADER, FRAGMENT_SRC);
+    const compile = (type: number, src: string) => {
+      const s = gl.createShader(type)!;
+      gl.shaderSource(s, src);
+      gl.compileShader(s);
+      return s;
+    };
+    const vs = compile(gl.VERTEX_SHADER, VERTEX_SRC);
+    const fs = compile(gl.FRAGMENT_SHADER, FRAGMENT_SRC);
     const program = gl.createProgram()!;
     gl.attachShader(program, vs);
     gl.attachShader(program, fs);
@@ -276,11 +254,9 @@ const PixelBlast: React.FC<PixelBlastProps> = ({
     gl.blendFuncSeparate(gl.SRC_ALPHA, gl.ONE_MINUS_SRC_ALPHA, gl.ONE, gl.ONE_MINUS_SRC_ALPHA);
     gl.clearColor(0, 0, 0, transparent ? 0 : 1);
 
-    const u: Record<string, WebGLUniformLocation | null> = {};
-    for (const name of ['uResolution', 'uTime', 'uColor', 'uShapeType', 'uPixelSize', 'uScale', 'uDensity', 'uPixelJitter', 'uEdgeFade']) {
-      u[name] = gl.getUniformLocation(program, name);
-    }
-
+    const loc = (name: string) => gl.getUniformLocation(program, name);
+    const uTime = loc('uTime');
+    const uResolution = loc('uResolution');
     const getScale = () => {
       const p = propsRef.current;
       return p.variant === 'square' && p.pixelSizeJitter === 0 && p.pixelSize >= 2 ? p.pixelSize : 1;
@@ -288,15 +264,21 @@ const PixelBlast: React.FC<PixelBlastProps> = ({
 
     const updateUniforms = () => {
       const p = propsRef.current;
-      const [r, g, b] = hexToLinearRGB(p.color);
-      gl.uniform3f(u.uColor, r, g, b);
-      gl.uniform1i(u.uShapeType, SHAPE_MAP[p.variant] ?? 0);
-      gl.uniform1f(u.uPixelSize, p.pixelSize / getScale());
-      gl.uniform1f(u.uScale, p.patternScale);
-      gl.uniform1f(u.uDensity, p.patternDensity);
-      gl.uniform1f(u.uPixelJitter, p.pixelSizeJitter);
-      gl.uniform1f(u.uEdgeFade, p.edgeFade);
+      const hex = p.color.replace('#', '');
+      gl.uniform3f(
+        loc('uColor'),
+        toLinear(parseInt(hex.slice(0, 2), 16) / 255),
+        toLinear(parseInt(hex.slice(2, 4), 16) / 255),
+        toLinear(parseInt(hex.slice(4, 6), 16) / 255),
+      );
+      gl.uniform1i(loc('uShapeType'), SHAPE_MAP[p.variant] ?? 0);
+      gl.uniform1f(loc('uPixelSize'), p.pixelSize / getScale());
+      gl.uniform1f(loc('uScale'), p.patternScale);
+      gl.uniform1f(loc('uDensity'), p.patternDensity);
+      gl.uniform1f(loc('uPixelJitter'), p.pixelSizeJitter);
+      gl.uniform1f(loc('uEdgeFade'), p.edgeFade);
     };
+    updateRef.current = updateUniforms;
 
     const setSize = () => {
       const scale = getScale();
@@ -305,103 +287,72 @@ const PixelBlast: React.FC<PixelBlastProps> = ({
       canvas.width = w;
       canvas.height = h;
       gl.viewport(0, 0, w, h);
-      gl.uniform2f(u.uResolution, w, h);
+      gl.uniform2f(uResolution, w, h);
     };
-
     updateUniforms();
     setSize();
     const ro = new ResizeObserver(setSize);
     ro.observe(container);
 
-    const randomFloat = () => {
-      if (window.crypto?.getRandomValues) {
-        const u32 = new Uint32Array(1);
-        window.crypto.getRandomValues(u32);
-        return u32[0] / 0xffffffff;
-      }
-      return Math.random();
-    };
-    const timeOffset = randomFloat() * 1000;
+    const timeOffset = Math.random() * 1000;
     const startTime = performance.now();
     const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-    const FRAME_INTERVAL = 1000 / 30;
-    let isIntersecting = true;
+    let inView = true;
     let disposed = false;
+    let raf = 0;
     let lastFrame = 0;
 
     const renderFrame = () => {
-      gl.uniform1f(u.uTime, timeOffset + ((performance.now() - startTime) / 1000) * speedRef.current);
+      gl.uniform1f(uTime, timeOffset + ((performance.now() - startTime) / 1000) * speedRef.current);
       gl.clear(gl.COLOR_BUFFER_BIT);
       gl.drawArrays(gl.TRIANGLES, 0, 6);
     };
-
-    const isActive = () => !disposed && !reducedMotion && !document.hidden && (!autoPauseOffscreen || isIntersecting);
-
+    const isActive = () => !disposed && !reducedMotion && !document.hidden && (!autoPauseOffscreen || inView);
     const animate = (now: number) => {
-      if (!isActive()) {
-        if (stateRef.current) stateRef.current.raf = 0;
-        return;
-      }
-      if (now - lastFrame >= FRAME_INTERVAL) {
+      if (!isActive()) return (raf = 0);
+      if (now - lastFrame >= 1000 / 30) {
         lastFrame = now;
         renderFrame();
       }
-      const nextRaf = requestAnimationFrame(animate);
-      if (stateRef.current) stateRef.current.raf = nextRaf;
+      raf = requestAnimationFrame(animate);
     };
-
-    const syncPlayback = () => {
-      const s = stateRef.current;
-      if (!s) return;
-      if (isActive()) {
-        if (!s.raf) {
-          lastFrame = 0;
-          s.raf = requestAnimationFrame(animate);
-        }
-      } else if (s.raf) {
-        cancelAnimationFrame(s.raf);
-        s.raf = 0;
+    const sync = () => {
+      if (isActive() && !raf) {
+        lastFrame = 0;
+        raf = requestAnimationFrame(animate);
+      } else if (!isActive() && raf) {
+        cancelAnimationFrame(raf);
+        raf = 0;
       }
     };
 
     const io = autoPauseOffscreen
-      ? new IntersectionObserver(([entry]) => {
-          isIntersecting = entry?.isIntersecting ?? true;
-          syncPlayback();
-        })
+      ? new IntersectionObserver(([e]) => { inView = e?.isIntersecting ?? true; sync(); })
       : undefined;
     io?.observe(container);
-    document.addEventListener('visibilitychange', syncPlayback);
+    document.addEventListener('visibilitychange', sync);
 
     renderFrame();
-    stateRef.current = {
-      canvas,
-      updateUniforms,
-      resizeObserver: ro,
-      raf: isActive() ? requestAnimationFrame(animate) : 0,
-    };
+    if (isActive()) raf = requestAnimationFrame(animate);
 
     return () => {
       disposed = true;
+      updateRef.current = null;
       io?.disconnect();
-      document.removeEventListener('visibilitychange', syncPlayback);
-      const s = stateRef.current;
-      if (s) {
-        s.resizeObserver.disconnect();
-        cancelAnimationFrame(s.raf);
-        gl.deleteBuffer(buf);
-        gl.deleteProgram(program);
-        gl.deleteShader(vs);
-        gl.deleteShader(fs);
-        if (s.canvas.parentElement === container) container.removeChild(s.canvas);
-        stateRef.current = null;
-      }
+      document.removeEventListener('visibilitychange', sync);
+      ro.disconnect();
+      cancelAnimationFrame(raf);
+      gl.deleteBuffer(buf);
+      gl.deleteProgram(program);
+      gl.deleteShader(vs);
+      gl.deleteShader(fs);
+      if (canvas.parentElement === container) container.removeChild(canvas);
     };
   // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [antialias, liquid, autoPauseOffscreen, transparent]);
 
   useEffect(() => {
-    stateRef.current?.updateUniforms();
+    updateRef.current?.();
   }, [variant, pixelSize, color, patternScale, patternDensity, pixelSizeJitter, edgeFade]);
 
   return (

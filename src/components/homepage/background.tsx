@@ -248,9 +248,7 @@ const Beams: FC<BeamsProps> = ({
     renderer.toneMapping = THREE.ACESFilmicToneMapping;
     renderer.setPixelRatio(1);
     renderer.setClearColor(0x000000, 1);
-    renderer.domElement.style.width = '100%';
-    renderer.domElement.style.height = '100%';
-    renderer.domElement.style.display = 'block';
+    Object.assign(renderer.domElement.style, { width: '100%', height: '100%', display: 'block' });
     container.appendChild(renderer.domElement);
 
     const scene = new THREE.Scene();
@@ -260,19 +258,11 @@ const Beams: FC<BeamsProps> = ({
     scene.add(new THREE.AmbientLight(0xffffff, 1));
     const dirLight = new THREE.DirectionalLight(lightColor, 1);
     dirLight.position.set(0, 3, 10);
-    const cam = dirLight.shadow.camera as THREE.OrthographicCamera;
-    cam.top = 24;
-    cam.bottom = -24;
-    cam.left = -24;
-    cam.right = 24;
-    cam.far = 64;
-    dirLight.shadow.bias = -0.004;
 
     const geometry = createStackedPlanesBufferGeometry(beamNumber, beamWidth, beamHeight, 0, 48);
-    const mesh = new THREE.Mesh(geometry, beamMaterial);
     const group = new THREE.Group();
     group.rotation.z = degToRad(rotation);
-    group.add(mesh, dirLight);
+    group.add(new THREE.Mesh(geometry, beamMaterial), dirLight);
     scene.add(group);
 
     const setSize = () => {
@@ -287,48 +277,32 @@ const Beams: FC<BeamsProps> = ({
     ro.observe(container);
 
     const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-    const FRAME_INTERVAL = 1000 / 30;
-    let inView = true;
-    let disposed = false;
-    let raf = 0;
-    let lastTime = performance.now();
-    let lastFrame = 0;
+    let inView = true, disposed = false, raf = 0, lastTime = performance.now(), lastFrame = 0;
 
     const isActive = () => !disposed && !reducedMotion && !document.hidden && inView;
-
     const animate = (now: number) => {
-      if (!isActive()) {
-        raf = 0;
-        return;
-      }
-      if (now - lastFrame >= FRAME_INTERVAL) {
+      if (!isActive()) return (raf = 0);
+      if (now - lastFrame >= 1000 / 30) {
         lastFrame = now;
-        const delta = Math.min((now - lastTime) / 1000, 0.1);
+        beamMaterial.uniforms.time.value += 0.1 * Math.min((now - lastTime) / 1000, 0.1);
         lastTime = now;
-        beamMaterial.uniforms.time.value += 0.1 * delta;
         renderer.render(scene, camera);
       }
       raf = requestAnimationFrame(animate);
     };
-
-    const syncPlayback = () => {
-      if (isActive()) {
-        if (!raf) {
-          lastTime = performance.now();
-          raf = requestAnimationFrame(animate);
-        }
-      } else if (raf) {
+    const sync = () => {
+      if (isActive() && !raf) {
+        lastTime = performance.now();
+        raf = requestAnimationFrame(animate);
+      } else if (!isActive() && raf) {
         cancelAnimationFrame(raf);
         raf = 0;
       }
     };
 
-    const io = new IntersectionObserver(([entry]) => {
-      inView = entry?.isIntersecting ?? true;
-      syncPlayback();
-    });
+    const io = new IntersectionObserver(([e]) => { inView = e?.isIntersecting ?? true; sync(); });
     io.observe(container);
-    document.addEventListener('visibilitychange', syncPlayback);
+    document.addEventListener('visibilitychange', sync);
 
     renderer.render(scene, camera);
     if (isActive()) raf = requestAnimationFrame(animate);
@@ -336,7 +310,7 @@ const Beams: FC<BeamsProps> = ({
     return () => {
       disposed = true;
       io.disconnect();
-      document.removeEventListener('visibilitychange', syncPlayback);
+      document.removeEventListener('visibilitychange', sync);
       ro.disconnect();
       cancelAnimationFrame(raf);
       geometry.dispose();
