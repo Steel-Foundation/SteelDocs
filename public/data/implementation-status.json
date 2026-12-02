@@ -2,8 +2,8 @@
   "meta": {
     "source": "nightly",
     "steel_version": "0.17.1+mc26.3",
-    "steel_commit": "b9a4ab600877f995d2a981c6eff0fdfd98b37da7",
-    "steel_committed_at": "2026-12-02T14:12:06+01:00",
+    "steel_commit": "2b84c0fcecd50527f88a99b0a09fa6e89153207c",
+    "steel_committed_at": "2026-12-02T19:45:23+01:00",
     "latest_release": "v0.17.1+mc26.3"
   },
   "blocks": {
@@ -7214,8 +7214,10 @@
       "new_in_nightly": []
     },
     "MapItem": {
-      "implemented": false,
-      "todos": [],
+      "implemented": true,
+      "todos": [
+        "Add map crafting and cartography-table transformations in a follow-up PR."
+      ],
       "entries": [
         "filled_map",
         "ocean_monument_map",
@@ -7236,7 +7238,25 @@
         "warm_ocean_ruins_map"
       ],
       "released": [],
-      "new_in_nightly": []
+      "new_in_nightly": [
+        "filled_map",
+        "ocean_monument_map",
+        "woodland_mansion_map",
+        "buried_trial_chambers_map",
+        "jungle_pyramid_map",
+        "swamp_hut_map",
+        "desert_village_map",
+        "plains_village_map",
+        "savanna_village_map",
+        "snowy_village_map",
+        "taiga_village_map",
+        "buried_treasure_map",
+        "buried_ancient_city_map",
+        "buried_mineshaft_map",
+        "desert_pyramid_map",
+        "abandoned_camp_map",
+        "warm_ocean_ruins_map"
+      ]
     },
     "ShearsItem": {
       "implemented": true,
@@ -7545,23 +7565,28 @@
       "new_in_nightly": []
     },
     "ItemFrameItem": {
-      "implemented": false,
+      "implemented": true,
       "todos": [],
       "entries": [
         "item_frame",
         "glow_item_frame"
       ],
       "released": [],
-      "new_in_nightly": []
+      "new_in_nightly": [
+        "item_frame",
+        "glow_item_frame"
+      ]
     },
     "EmptyMapItem": {
-      "implemented": false,
+      "implemented": true,
       "todos": [],
       "entries": [
         "map"
       ],
       "released": [],
-      "new_in_nightly": []
+      "new_in_nightly": [
+        "map"
+      ]
     },
     "PlayerHeadItem": {
       "implemented": true,
@@ -8500,9 +8525,7 @@
     },
     "ItemFrame": {
       "implemented": true,
-      "todos": [
-        "Add interaction, drops, map tracking, and support checks."
-      ],
+      "todos": [],
       "entries": [
         "item_frame"
       ],
