@@ -56,7 +56,6 @@
     "title": "Implementation",
     "titleHighlight": "Tracker",
     "description": "Track which Minecraft blocks, items, and entities have behavior implementations in Steel.",
-    "note": "Note: This tracks the nightly build, not the stable release.",
     "metaTitle": "Implementation Tracker - SteelMC",
     "metaDescription": "Track which Minecraft blocks, items, and entities have behavior implementations in SteelMC."
   },

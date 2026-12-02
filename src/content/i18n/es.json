@@ -56,7 +56,6 @@
     "title": "Seguimiento de ",
     "titleHighlight": "Implementación",
     "description": "Comprueba cuáles bloques, objetos y entidades de Minecraft tienen implementado su comportamiento en Steel.",
-    "note": "Aviso: Aquí se muestran las implementaciones en desarrollo, no la versión estable.",
     "metaTitle": "Seguimiento de implementación - SteelMC",
     "metaDescription": "Comprueba cuáles bloques, objetos y entidades de Minecraft tienen implementado su comportamiento en Steel."
   },

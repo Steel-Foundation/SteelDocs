@@ -54,7 +54,6 @@
     "title": "Implementierungs",
     "titleHighlight": "Tracker",
     "description": "Verfolge, welche Minecraft-Blöcke, Gegenstände und Entitäten schon in Steel implementiert sind.",
-    "note": "Achtung: Dies trackt nur den Nightly Build, nicht den stabilen Release!",
     "metaTitle": "Implementierungs-Tracker - SteelMC",
     "metaDescription": "Verfolge, welche Minecraft-Blöcke, Gegenstände und Entitäten schon in SteelMC implementiert sind."
   },
