@@ -2,8 +2,8 @@
   "meta": {
     "source": "nightly",
     "steel_version": "0.17.1+mc26.3",
-    "steel_commit": "5b089dccc9aee864b0e23eae24a0eb16d97cf42a",
-    "steel_committed_at": "2026-12-02T23:35:32+01:00",
+    "steel_commit": "4c31415c1b58d9d517218bc373365f0aefc7d8b2",
+    "steel_committed_at": "2026-12-03T07:04:51+01:00",
     "latest_release": "v0.17.1+mc26.3"
   },
   "blocks": {
@@ -1084,9 +1084,7 @@
     },
     "TntBlock": {
       "implemented": true,
-      "todos": [
-        "Check an arrow's pickup stack once arrows exist. Other projectiles use an empty"
-      ],
+      "todos": [],
       "entries": [
         "tnt"
       ],
@@ -6924,22 +6922,26 @@
       "new_in_nightly": []
     },
     "BowItem": {
-      "implemented": false,
+      "implemented": true,
       "todos": [],
       "entries": [
         "bow"
       ],
       "released": [],
-      "new_in_nightly": []
+      "new_in_nightly": [
+        "bow"
+      ]
     },
     "ArrowItem": {
-      "implemented": false,
+      "implemented": true,
       "todos": [],
       "entries": [
         "arrow"
       ],
       "released": [],
-      "new_in_nightly": []
+      "new_in_nightly": [
+        "arrow"
+      ]
     },
     "HangingEntityItem": {
       "implemented": false,
@@ -7693,19 +7695,19 @@
       "new_in_nightly": []
     },
     "SpectralArrowItem": {
-      "implemented": false,
+      "implemented": true,
       "todos": [],
       "entries": [
         "spectral_arrow"
       ],
       "released": [],
-      "new_in_nightly": []
+      "new_in_nightly": [
+        "spectral_arrow"
+      ]
     },
     "TippedArrowItem": {
       "implemented": true,
-      "todos": [
-        "Implement inherited ArrowItem projectile and dispenser behavior once"
-      ],
+      "todos": [],
       "entries": [
         "tipped_arrow"
       ],
@@ -7920,13 +7922,15 @@
       "new_in_nightly": []
     },
     "Arrow": {
-      "implemented": false,
+      "implemented": true,
       "todos": [],
       "entries": [
         "arrow"
       ],
       "released": [],
-      "new_in_nightly": []
+      "new_in_nightly": [
+        "arrow"
+      ]
     },
     "Axolotl": {
       "implemented": false,
@@ -8931,13 +8935,15 @@
       "new_in_nightly": []
     },
     "SpectralArrow": {
-      "implemented": false,
+      "implemented": true,
       "todos": [],
       "entries": [
         "spectral_arrow"
       ],
       "released": [],
-      "new_in_nightly": []
+      "new_in_nightly": [
+        "spectral_arrow"
+      ]
     },
     "Spider": {
       "implemented": false,
