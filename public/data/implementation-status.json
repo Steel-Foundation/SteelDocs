@@ -2,9 +2,9 @@
   "meta": {
     "source": "nightly",
     "steel_version": "0.17.2+mc26.3",
-    "steel_commit": "2d04796ded9b9df567271cef9e97a15c0fde9a0c",
-    "steel_committed_at": "2026-12-04T23:27:38+01:00",
-    "latest_release": "v0.17.1+mc26.3"
+    "steel_commit": "23ab52764620b9b023553155ef6e63cd81e463d6",
+    "steel_committed_at": "2026-12-05T01:36:00+01:00",
+    "latest_release": "v0.17.2+mc26.3"
   },
   "blocks": {
     "GrassBlock": {
@@ -6927,10 +6927,10 @@
       "entries": [
         "bow"
       ],
-      "released": [],
-      "new_in_nightly": [
+      "released": [
         "bow"
-      ]
+      ],
+      "new_in_nightly": []
     },
     "ArrowItem": {
       "implemented": true,
@@ -6938,10 +6938,10 @@
       "entries": [
         "arrow"
       ],
-      "released": [],
-      "new_in_nightly": [
+      "released": [
         "arrow"
-      ]
+      ],
+      "new_in_nightly": []
     },
     "HangingEntityItem": {
       "implemented": false,
@@ -7239,8 +7239,7 @@
         "abandoned_camp_map",
         "warm_ocean_ruins_map"
       ],
-      "released": [],
-      "new_in_nightly": [
+      "released": [
         "filled_map",
         "ocean_monument_map",
         "woodland_mansion_map",
@@ -7258,7 +7257,8 @@
         "desert_pyramid_map",
         "abandoned_camp_map",
         "warm_ocean_ruins_map"
-      ]
+      ],
+      "new_in_nightly": []
     },
     "ShearsItem": {
       "implemented": true,
@@ -7573,11 +7573,11 @@
         "item_frame",
         "glow_item_frame"
       ],
-      "released": [],
-      "new_in_nightly": [
+      "released": [
         "item_frame",
         "glow_item_frame"
-      ]
+      ],
+      "new_in_nightly": []
     },
     "EmptyMapItem": {
       "implemented": true,
@@ -7585,10 +7585,10 @@
       "entries": [
         "map"
       ],
-      "released": [],
-      "new_in_nightly": [
+      "released": [
         "map"
-      ]
+      ],
+      "new_in_nightly": []
     },
     "PlayerHeadItem": {
       "implemented": true,
@@ -7700,10 +7700,10 @@
       "entries": [
         "spectral_arrow"
       ],
-      "released": [],
-      "new_in_nightly": [
+      "released": [
         "spectral_arrow"
-      ]
+      ],
+      "new_in_nightly": []
     },
     "TippedArrowItem": {
       "implemented": true,
@@ -7927,10 +7927,10 @@
       "entries": [
         "arrow"
       ],
-      "released": [],
-      "new_in_nightly": [
+      "released": [
         "arrow"
-      ]
+      ],
+      "new_in_nightly": []
     },
     "Axolotl": {
       "implemented": false,
@@ -7985,10 +7985,10 @@
       "entries": [
         "blaze"
       ],
-      "released": [],
-      "new_in_nightly": [
+      "released": [
         "blaze"
-      ]
+      ],
+      "new_in_nightly": []
     },
     "BlockDisplay": {
       "implemented": true,
@@ -8520,10 +8520,10 @@
       "entries": [
         "item_display"
       ],
-      "released": [],
-      "new_in_nightly": [
+      "released": [
         "item_display"
-      ]
+      ],
+      "new_in_nightly": []
     },
     "ItemFrame": {
       "implemented": true,
@@ -8887,10 +8887,10 @@
       "entries": [
         "small_fireball"
       ],
-      "released": [],
-      "new_in_nightly": [
+      "released": [
         "small_fireball"
-      ]
+      ],
+      "new_in_nightly": []
     },
     "Sniffer": {
       "implemented": false,
@@ -8940,10 +8940,10 @@
       "entries": [
         "spectral_arrow"
       ],
-      "released": [],
-      "new_in_nightly": [
+      "released": [
         "spectral_arrow"
-      ]
+      ],
+      "new_in_nightly": []
     },
     "Spider": {
       "implemented": false,
@@ -9012,10 +9012,10 @@
       "entries": [
         "text_display"
       ],
-      "released": [],
-      "new_in_nightly": [
+      "released": [
         "text_display"
-      ]
+      ],
+      "new_in_nightly": []
     },
     "PrimedTnt": {
       "implemented": true,
@@ -9037,10 +9037,10 @@
       "entries": [
         "tnt_minecart"
       ],
-      "released": [],
-      "new_in_nightly": [
+      "released": [
         "tnt_minecart"
-      ]
+      ],
+      "new_in_nightly": []
     },
     "TraderLlama": {
       "implemented": false,
@@ -9413,10 +9413,10 @@
       "entries": [
         "/me"
       ],
-      "released": [],
-      "new_in_nightly": [
+      "released": [
         "/me"
-      ]
+      ],
+      "new_in_nightly": []
     },
     "/enchant": {
       "implemented": true,
@@ -9537,10 +9537,10 @@
       "entries": [
         "/kick"
       ],
-      "released": [],
-      "new_in_nightly": [
+      "released": [
         "/kick"
-      ]
+      ],
+      "new_in_nightly": []
     },
     "/kill": {
       "implemented": true,
@@ -9595,12 +9595,12 @@
         "/tell",
         "/w"
       ],
-      "released": [],
-      "new_in_nightly": [
+      "released": [
         "/msg",
         "/tell",
         "/w"
-      ]
+      ],
+      "new_in_nightly": []
     },
     "/swing": {
       "implemented": true,
