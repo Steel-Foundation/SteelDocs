@@ -46,6 +46,8 @@ Wildcards can grant a range of authority. For example, `steel:permission.manage.
 
 A collection rule is managed through the authority of its collection id, so `#minecraft:gamemasters` requires `steel:permission.manage.minecraft.gamemasters`.
 
+Adding a member to a collection requires the authority of the member being added in addition to the collection's authority. For example, `collection add minecraft:gamemasters minecraft:command.give` needs both `steel:permission.manage.minecraft.gamemasters` and `steel:permission.manage.minecraft.command.give`, while adding `#minecraft:moderators` needs `steel:permission.manage.minecraft.moderators`. Removing a member only requires the collection's authority, because dropping a grant cannot escalate privileges.
+
 A management authority authorizes itself: editing `steel:permission.manage.minecraft.command.give` requires that same key, not a nested `steel:permission.manage.steel.permission.manage...` key. The same applies to generated authorities such as `steel:permission.manage.steel.permission.group.admins`.
 
 `steel:command.perms` is declared in `minecraft:moderators`, so every vanilla level except `all` can reach the command. The matching management authorities are declared in the vanilla collections themselves: each level above `all` carries the authorities for its own permissions, collection, group, and metadata. `minecraft:admins` additionally carries `steel:permission.group.all`, and `owners` holds `steel:permission.manage.*` and `steel:permission.group.*`. A group created in `groups.toml` receives no management authority by default; add a vanilla collection such as `#minecraft:gamemasters` to its `allow` list to let it administer that level. Permissions declared by code also grant their matching management authority in the same collection.
@@ -152,7 +154,7 @@ Adds or removes one member of a collection. The member is either a concrete perm
 
 Command permission: `steel:command.perms.collection.add` and `steel:command.perms.collection.remove`
 
-Additional authority: `steel:permission.manage.<namespace>.<collection>`.
+Additional authority: `steel:permission.manage.<namespace>.<collection>` for both operations. `add` also requires the management authority of the member being added; `remove` does not.
 
 ```text
 /perms collection minecraft:gamemasters add myplugin:moderation.kick
@@ -488,7 +490,7 @@ Rereads `groups.toml` and `collections.toml`, then refreshes the permission stat
 
 Command permission: `steel:command.perms.reload`.
 
-Additional authority: `steel:permission.manage.*`. This is intentionally broader than editing one permission key because reload replaces the whole configuration.
+No additional authority is required. Reload only re-applies the operator-owned configuration files and never grants a new permission, so access to the command is the only gate.
 
 ```text
 /perms reload

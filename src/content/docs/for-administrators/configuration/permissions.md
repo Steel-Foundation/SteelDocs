@@ -180,18 +180,21 @@ A broader permission grants the child action, but a more specific deny can overr
 
 ### Management authorities
 
-Using `/perms` requires two separate things:
+Most `/perms` operations require two separate things:
 
 1. Access to the command itself, granted by `steel:command.perms`. This permission is declared in `minecraft:moderators`, so every vanilla level except `all` can reach `/perms`.
 2. An authority for the action being performed. These authorities live in the vanilla collections, not in the groups:
 
    | Authority | Needed for |
    | --------- | ---------- |
-   | `steel:permission.manage.<namespace>.<path>` | `user allow`/`deny`/`unset`, `group allow`/`deny`/`unset`, and collection edits |
+   | `steel:permission.manage.<namespace>.<path>` | `user allow`/`deny`/`unset`, `group allow`/`deny`/`unset`, and adding a member to a collection |
    | `steel:permission.manage.minecraft.<level>` | Adding or removing a `#minecraft:<level>` collection rule |
    | `steel:permission.group.<name>` | Group assignment, creation, deletion, priority, inheritance, default groups, `op_group`, and `command_block_groups` |
    | `steel:permission.metadata` | Reading and editing metadata |
-   | `steel:permission.manage.*` | `/perms reload` |
+
+`/perms reload` needs no additional authority: it only re-applies `groups.toml` and `collections.toml`, which are operator-controlled, and never grants a new permission.
+
+Adding a collection member requires the added member's authority in addition to the collection's authority. For example, adding `minecraft:command.give` to `minecraft:gamemasters` requires both `steel:permission.manage.minecraft.gamemasters` and `steel:permission.manage.minecraft.command.give`. Removing a member only requires the collection's authority, because dropping a grant cannot escalate privileges.
 
 Each vanilla level above `all` carries the authorities for its own permissions, its collection, its group, and metadata. `minecraft:admins` also carries `steel:permission.group.all`, so `admins` and `owners` can manage the default group. Levels inherit downward, so `admins` can manage `admins`, `gamemasters`, `moderators`, `all`, and their permissions, but not `owners`. `owners` also receives `steel:permission.manage.*` and `steel:permission.group.*` in its `minecraft:owners` collection, so it can administer everything including future plugin keys. `all` receives no management authority.
 
@@ -402,7 +405,7 @@ Start by inspecting the current configuration:
 /perms collection <collection> info
 ```
 
-These commands show direct player settings, group rules and inheritance, the available groups with their `default`/`op`/`command_block` roles, and the effective contents of collections. After editing the files by hand, use `/perms reload` to reread them and refresh online players; a failed reload leaves the previous configuration active. See [Permission commands](../../commands/permissions) for every operation, required permission, and example.
+These commands show direct player settings, group rules and inheritance, the available groups with their `default`/`op`/`command_block` roles, and the effective contents of collections. After editing the files by hand, use `/perms reload` to reread them and refresh online players; a failed reload leaves the previous configuration active. Reload requires only command access, because it never grants a permission. See [Permission commands](../../commands/permissions) for every operation, required permission, and example.
 
 ## Operators
 
