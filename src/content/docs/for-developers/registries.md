@@ -301,7 +301,7 @@ Only two functions will be generated:
 - `key`
 - `try_id`
 
-from the `RegistryEntry` trait. More information about that can be found [here](https://steel-foundation.github.io/SteelMC/steel_registry/trait.RegistryEntry.html)
+from the `RegistryEntry` trait. More information about that can be found [here](https://steel-foundation.github.io/SteelMC/steel_registry/registry/trait.RegistryEntry.html)
 
 ### impl_registry_ext
 
@@ -313,7 +313,7 @@ This implements the `RegistryExt` trait with all functions:
 - `len`
 - `is_empty`
 
-More information about each function can be found [here](https://steel-foundation.github.io/SteelMC/steel_registry/trait.RegistryExt.html)
+More information about each function can be found [here](https://steel-foundation.github.io/SteelMC/steel_registry/registry/trait.RegistryExt.html)
 
 ### impl_registry
 
@@ -331,7 +331,7 @@ This macro can be used if no special logic is needed for the registration. The i
 ### impl_tagged_registry
 
 Implements the `TaggedRegistryExt` trait and all its functions. The `TaggedRegistryExt` requires the `RegistryExt`, so if this macro is used, the macro `impl_registry_ext` should also be considered or written by hand!
-More information about the `TaggedRegistryExt` trait can be found [here](https://steel-foundation.github.io/SteelMC/steel_registry/trait.TaggedRegistryExt.html)
+More information about the `TaggedRegistryExt` trait can be found [here](https://steel-foundation.github.io/SteelMC/steel_registry/registry/trait.TaggedRegistryExt.html)
 
 ## Create your own registry
 
