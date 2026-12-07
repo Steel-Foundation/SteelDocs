@@ -61,3 +61,7 @@ See [this page.](/for-developers/start-contributing/)
 ## I have a problem, what should I do?
 
 You can report it on [GitHub](https://github.com/Steel-Foundation/SteelMC/issues), or join our [Discord](/discord) and post it in the bugs channel.
+
+## How can I contact you?
+
+The best way to reach us is our [Discord](/discord). For press, sponsorship or private matters you can also email us at [account@steelmc.dev](mailto:account@steelmc.dev). See the [contact page](/contact/) for details.

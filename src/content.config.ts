@@ -32,6 +32,7 @@ export const collections = {
         langName: i18nStr(),
         langFlag: i18nStr(),
         githubHref: i18nStr(),
+        contactMail: i18nStr(),
 
         header: i18nObj({
           searchPlaceholder: i18nStr(),
@@ -96,6 +97,20 @@ export const collections = {
           empty: i18nStr(),
           refreshHint: i18nStr(),
           lastUpdated: i18nStr(),
+        }),
+
+        contact: i18nObj({
+          metaTitle: i18nStr(),
+          metaDescription: i18nStr(),
+          title: i18nStr(),
+          titleHighlight: i18nStr(),
+          subtitle: i18nStr(),
+          discordCta: i18nStr(),
+          issuesText: i18nStr(),
+          issuesCta: i18nStr(),
+          mailTitle: i18nStr(),
+          mailText: i18nStr(),
+          footer: i18nStr(),
         }),
 
         download: i18nObj({
