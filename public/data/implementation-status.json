@@ -2,8 +2,8 @@
   "meta": {
     "source": "nightly",
     "steel_version": "0.17.2+mc26.3",
-    "steel_commit": "0ab422dc8b1aad0af0c970e997f46ae2814d550b",
-    "steel_committed_at": "2026-12-08T09:25:28+01:00",
+    "steel_commit": "c98654e2ed2dd1378e5f4e581e89523c5ce1ba9e",
+    "steel_committed_at": "2026-12-08T10:10:44+01:00",
     "latest_release": "v0.17.2+mc26.3"
   },
   "blocks": {
@@ -9399,13 +9399,15 @@
       "new_in_nightly": []
     },
     "/effect": {
-      "implemented": false,
+      "implemented": true,
       "todos": [],
       "entries": [
         "/effect"
       ],
       "released": [],
-      "new_in_nightly": []
+      "new_in_nightly": [
+        "/effect"
+      ]
     },
     "/me": {
       "implemented": true,
