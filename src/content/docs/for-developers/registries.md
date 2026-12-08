@@ -126,17 +126,17 @@ pub fn register_banner_patterns(registry: &mut BannerPatternRegistry) {
 }
 ```
 
-That means registry entries are globally unique static values. If two references point to the same registry entry, they point to the same static memory. `impl_registry_entry!` (via `impl_registry_entry_eq!`) implements `PartialEq` and `Eq` by pointer address (`core::ptr::eq`), so comparing two entries never hashes or compares identifier strings. For the same reason, entry types should not derive `Clone`, since a copy would have a different address.
+That means registry entries are globally unique static values. If two references point to the same registry entry, they point to the same static memory. Pointer equality is possible for registry references, but normal code should still prefer explicit equality implementations so `==` has the expected meaning.
 
 ### Create the registry
 
-Each registry stores entries by numeric ID and by identifier. Tagged registries also store tag membership in `RegistryTags` (`steel-registry/src/registry/tags.rs`). The real banner pattern registry looks like this in `steel-registry/src/banner_pattern.rs`:
+Each registry stores entries by numeric ID and by identifier. Tagged registries also store tag membership. The real banner pattern registry looks like this in `steel-registry/src/banner_pattern.rs`:
 
 ```rust
 pub struct BannerPatternRegistry {
     banner_patterns_by_id: Vec<BannerPatternRef>,
     banner_patterns_by_key: FxHashMap<Identifier, usize>,
-    tags: RegistryTags,
+    tags: FxHashMap<Identifier, Vec<Identifier>>,
     allows_registering: bool,
 }
 ```
@@ -160,7 +160,11 @@ crate::impl_registry!(
     banner_patterns
 );
 
-crate::impl_tagged_registry!(BannerPatternRegistry, "banner pattern");
+crate::impl_tagged_registry!(
+    BannerPatternRegistry,
+    banner_patterns_by_key,
+    "banner pattern"
+);
 ```
 
 In `steel-registry/src/lib.rs`, a struct named `Registry` holds all of Steel's registries. It is exposed through the `REGISTRY` static in the `steel-registry` crate. More of the macros will be described later in this guide.
@@ -259,25 +263,23 @@ The key can be accessed via the `key()` function on the entry.
 
 ### Check if an entry is in a tag
 
-First, the registry needs to be a tagged registry, which gives you access to `is_in_tag()`, `get_tag()`, and `iter_tag()`.
-
-Generated tags are typed `Tag<T>` statics (`TagRef<T> = &'static Tag<T>`), such as `BlockTag::FIRE` or `ItemTag::CHICKEN_FOOD`. Because tags are typed by entry `T`, a block registry rejects an item tag at compile time. At runtime, registered `Tag<T>` statics are resolved by address, and once a registry is frozen its tag membership is cached as a set of entry addresses to avoid string hashing in hot loops. Lookups by `&Identifier` still work (via `TagQuery<T>`) for data-driven tags.
+First, the registry needs to be a tagged registry, which gives you access to many more functions. The function that is important for this task is `is_in_tag()`.
 
 Here is an example:
 ```rust
-use steel_registry::vanilla_block_tags::BlockTag;
-
 let block = state.get_block();
-REGISTRY.blocks.is_in_tag(block, BlockTag::FIRE)
+REGISTRY.blocks.is_in_tag(block, &vanilla_block_tags::FIRE_TAG)
 ```
-This example checks whether a block is in `BlockTag::FIRE`. The first parameter is the entry you want to check, and the second parameter is the typed tag reference.
+This example checks whether a block is in the `FIRE_TAG`. The first parameter is the entry you want to check, and the second parameter is the tag to check against.
 
-Another example is checking whether a neighbor block is a fence gate without matching every wood variant individually:
+Another example is checking whether the neighbor block is a specific block. Instead of checking for each wood variant of the fence gate, you can use the tag, and all wood variants are included in that check.
 
 ```rust
-if REGISTRY.blocks.is_in_tag(neighbor_block, BlockTag::FENCE_GATES) {
+if REGISTRY.blocks.is_in_tag(neighbor_block, &FENCE_GATES_TAG){
     // The neighbor block is a fence gate of any specific wood type
-} else {
+}
+else
+{
     // The neighbor block is not a fence gate
 }
 ```
@@ -498,34 +500,38 @@ It's only three steps!
 
 #### 1. Adding tags
 
-Add a `tags` field of type `RegistryTags` to the registry:
+Add a `tag` field to the registry like this:
 ```rust
 pub struct BeerTypeRegistry {
     beer_type_by_id: Vec<BeerTypeRef>,
     beer_type_by_key: FxHashMap<Identifier, usize>,
-    tags: RegistryTags,
+    tags: FxHashMap<Identifier, Vec<Identifier>>,
     allows_registering: bool,
 }
 ```
 
 #### 2. Initialize
-Initialize it in the `new` function:
+Initialize it in the `new` function.
 ```rust
 pub fn new() -> Self {
     Self {
-        tags: RegistryTags::default(),
+        tags: FxHashMap::default(),
         ...
     }
 }
 ```
 
 #### 3. Add macro
-Now add `impl_tagged_registry!` (more information for a deep dive into Rust macros can be found [here](https://doc.rust-lang.org/book/ch20-05-macros.html)):
+Now add this macro (more information for a deep dive into rust macros can be found [here](https://doc.rust-lang.org/book/ch20-05-macros.html)):
 ```rust
-crate::impl_tagged_registry!(BeerTypeRegistry, "beer type");
+crate::impl_tagged_registry!(
+    BeerTypeRegistry,
+    beer_type_by_key,
+    "beer type"
+);
 ```
-The first parameter is the registry, and the second parameter is a human-readable entry name used in log messages.
-This macro depends on the `tags` and `allows_registering` fields in your registry; if you named them differently, you will need to write the `TaggedRegistryExt` impl by hand.
+The first parameter is the registry, the second one is the `key` field, and the last parameter is a string where you can provide information about which registry it is for error messages!
+This macro depends on the `tags` field in your registry; if you named it differently, you will need to write all the functions on your own!
 
 ## Create your own build script for a registry
 

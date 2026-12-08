@@ -15,7 +15,7 @@ of the options below.
 
 ## There are multiple ways
 
-- using `tools/update-minecraft-src.sh`, our decompile script included in the repo (it uses `GitCraft` behind the scenes). By default it reads the targeted Minecraft version from the `+mc...` suffix of `[workspace.package].version` in `Cargo.toml` and decompiles that version into `minecraft-src/`. Pass `--min-version <version>` to also include every stable version from that version up to the target (useful for diffing vanilla changes across updates). Once `minecraft-src/` is populated, you can also run [`tools/class-flattener`](../tools/class_flattener) to inspect flattened vanilla class hierarchies.
+- using `update-minecraft-src.sh`, our decompile script included on the repo (it uses `gitcraft` as the third way behind scenes)
 
 - you can use an online decompiled version, there you can send links to files to other people. The site is: [mcsrc.dev](https://mcsrc.dev) you can use [https://mcsrc.dev/1/26.1] as an alternative
 
