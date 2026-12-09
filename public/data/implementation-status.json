@@ -2,8 +2,8 @@
   "meta": {
     "source": "nightly",
     "steel_version": "0.17.2+mc26.3",
-    "steel_commit": "b28464f2ab68d962203d78fe09e57036d3844a70",
-    "steel_committed_at": "2026-12-09T22:17:10+01:00",
+    "steel_commit": "014f4ccb5acb3480bb6df674a3c1529e265aeb9b",
+    "steel_committed_at": "2026-12-09T22:59:04+01:00",
     "latest_release": "v0.17.2+mc26.3"
   },
   "blocks": {
@@ -1202,9 +1202,7 @@
     },
     "ChestBlock": {
       "implemented": true,
-      "todos": [
-        "Preserve vanilla access ordering so loot-generation contention"
-      ],
+      "todos": [],
       "entries": [
         "chest"
       ],
@@ -3020,8 +3018,7 @@
       "implemented": true,
       "todos": [
         "Anger nearby piglins (PiglinAi.angerNearbyPiglins)",
-        "maybe? shulkerBoxBlockEntity.unpackLootTable(player);",
-        "Handle preparation failures without reporting an empty"
+        "maybe? shulkerBoxBlockEntity.unpackLootTable(player);"
       ],
       "entries": [
         "shulker_box",
@@ -3420,8 +3417,7 @@
     "BarrelBlock": {
       "implemented": true,
       "todos": [
-        "Anger nearby piglins (PiglinAi.angerNearbyPiglins)",
-        "Preserve vanilla access ordering so loot-generation contention"
+        "Anger nearby piglins (PiglinAi.angerNearbyPiglins)"
       ],
       "entries": [
         "barrel"
