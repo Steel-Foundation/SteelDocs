@@ -2,6 +2,7 @@
   "langFlag": "🇩🇪",
   "langName": "Deutsch",
   "githubHref": "https://github.com/Steel-Foundation/SteelMC",
+  "contactMail": "account@steelmc.dev",
 
   "header": {
     "searchPlaceholder": "Dokumentation durchsuchen...",
@@ -74,6 +75,20 @@
     "empty": "Noch keine öffentlichen Unterstützer. Sei der Erste!",
     "refreshHint": "Diese Liste wird spätestens alle zwei Tage aktualisiert.",
     "lastUpdated": "Zuletzt aktualisiert"
+  },
+
+  "contact": {
+    "metaTitle": "Kontakt - SteelMC",
+    "metaDescription": "So erreichst du das SteelMC-Team.",
+    "title": "Kontakt",
+    "titleHighlight": "aufnehmen",
+    "subtitle": "Discord ist der schnellste Weg zu uns. Fragen, Fehlermeldungen und Ideen sind dort am besten aufgehoben.",
+    "discordCta": "Tritt unserem Discord bei",
+    "issuesText": "Einen Fehler gefunden? Du kannst auch ein Issue auf GitHub erstellen.",
+    "issuesCta": "Issue erstellen",
+    "mailTitle": "E-Mail",
+    "mailText": "Für Presse, Sponsoring oder private Anliegen, die nicht auf Discord passen, schreib uns:",
+    "footer": "Kontakt"
   },
 
   "download": {
