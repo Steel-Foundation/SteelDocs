@@ -2,8 +2,8 @@
   "meta": {
     "source": "nightly",
     "steel_version": "0.17.2+mc26.3",
-    "steel_commit": "56fb6ba940d2daa4bc1c25704e8067043036929b",
-    "steel_committed_at": "2026-12-11T01:48:13+01:00",
+    "steel_commit": "6b5600588ea6ba1e6aac2a207f99c96f40559735",
+    "steel_committed_at": "2026-12-12T21:00:36+01:00",
     "latest_release": "v0.17.2+mc26.3"
   },
   "blocks": {
@@ -7305,7 +7305,7 @@
     "EnderEyeItem": {
       "implemented": true,
       "todos": [
-        "implement advancment"
+        "trigger USED_ENDER_EYE once advancement criteria exist."
       ],
       "entries": [
         "ender_eye"
@@ -8062,7 +8062,9 @@
     },
     "MinecartChest": {
       "implemented": true,
-      "todos": [],
+      "todos": [
+        "add the `AbstractMinecart` movement and the chest container; this"
+      ],
       "entries": [
         "chest_minecart"
       ],
@@ -8214,7 +8216,9 @@
     },
     "Endermite": {
       "implemented": true,
-      "todos": [],
+      "todos": [
+        "outside spawners, vanilla also requires no player within 5"
+      ],
       "entries": [
         "endermite"
       ],
@@ -8234,7 +8238,9 @@
     },
     "ThrownEnderpearl": {
       "implemented": true,
-      "todos": [],
+      "todos": [
+        "skip this while the player's connection is not accepting"
+      ],
       "entries": [
         "ender_pearl"
       ],
@@ -8246,7 +8252,7 @@
     "EndCrystal": {
       "implemented": true,
       "todos": [
-        "Implement portal handling and fire refresh.",
+        "the fire it keeps lit in the End and the dragon fight callbacks.",
         "Notify the dragon fight (`EndCrystal.onDestroyedBy`) here and from `kill`"
       ],
       "entries": [
@@ -8308,7 +8314,9 @@
     },
     "FallingBlockEntity": {
       "implemented": true,
-      "todos": [],
+      "todos": [
+        "vanilla names falling blocks `entity.minecraft.falling_block_type` with the"
+      ],
       "entries": [
         "falling_block"
       ],
@@ -8475,7 +8483,7 @@
     "Interaction": {
       "implemented": true,
       "todos": [
-        "Trigger PLAYER_HURT_ENTITY advancement criterion trigger"
+        "trigger PLAYER_HURT_ENTITY once advancement criteria exist."
       ],
       "entries": [
         "interaction"
@@ -8497,7 +8505,6 @@
     "ItemEntity": {
       "implemented": true,
       "todos": [
-        "Check isInvulnerableToBase once the shared non-living entity hook is ported.",
         "Call item.onDestroyed() when implemented"
       ],
       "entries": [
@@ -8602,7 +8609,7 @@
     "Minecart": {
       "implemented": true,
       "todos": [
-        "Implement getPickResult."
+        "implement getPickResult."
       ],
       "entries": [
         "minecart"
@@ -8615,8 +8622,7 @@
     "MushroomCow": {
       "implemented": true,
       "todos": [
-        "Route server-side LightningBolt hits here once that shared entity and dispatch exist.",
-        "Replace these local transfers with the shared conversion state transfer API."
+        "`MushroomCow.thunderHit` swaps the variant once lightning bolts are ported."
       ],
       "entries": [
         "mooshroom"
@@ -8709,7 +8715,9 @@
     },
     "Pig": {
       "implemented": true,
-      "todos": [],
+      "todos": [
+        "`Pig.thunderHit` turns pigs into zombified piglins once lightning bolts and"
+      ],
       "entries": [
         "pig"
       ],
@@ -8920,7 +8928,7 @@
     "MinecartSpawner": {
       "implemented": true,
       "todos": [
-        "Implement getPickResult."
+        "implement getPickResult."
       ],
       "entries": [
         "spawner_minecart"
@@ -8953,8 +8961,7 @@
     "Squid": {
       "implemented": true,
       "todos": [
-        "(ageable-water-creature): vanilla `Squid extends AgeableWaterCreature`.",
-        "depending on how `LivingEntity.air_travel_vertical_friction` implements `FlyingAnimal`'s"
+        "`AgeableWaterCreature.checkSpawnObstruction` (`isUnobstructed`)"
       ],
       "entries": [
         "squid"
@@ -9027,8 +9034,8 @@
     "MinecartTNT": {
       "implemented": true,
       "todos": [
-        "Explode immediately when the direct entity is a burning `AbstractArrow`, with",
-        "Return a TNT minecart item once entity pickitem handling is wired up"
+        "implement getPickResult.",
+        "override `hurt` to explode immediately when the direct entity is a burning"
       ],
       "entries": [
         "tnt_minecart"
@@ -9241,11 +9248,8 @@
     "FishingHook": {
       "implemented": true,
       "todos": [
-        "`lure_speed` and `luck` are taken from the existing rod, but auto generation fails when doing this, refer to: https://mcsrc.dev/2/26.2/net/minecraft/world/entity/projectile/FishingHook#L75",
-        "criteria triggers (advancements)",
-        "criteria triggers (advancements)",
-        "check if passing a lock is better here",
-        "check if passing a lock is better here"
+        "trigger FISHING_ROD_HOOKED once advancement criteria exist.",
+        "trigger FISHING_ROD_HOOKED once advancement criteria exist."
       ],
       "entries": [
         "fishing_bobber"
