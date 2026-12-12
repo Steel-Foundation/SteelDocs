@@ -105,6 +105,7 @@ export const collections = {
           title: i18nStr(),
           titleHighlight: i18nStr(),
           subtitle: i18nStr(),
+          languageNote: i18nStr(),
           discordCta: i18nStr(),
           issuesText: i18nStr(),
           issuesCta: i18nStr(),
