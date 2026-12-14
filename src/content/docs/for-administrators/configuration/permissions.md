@@ -70,7 +70,7 @@ The server provides one collection per vanilla permission level:
 | Collection | Contents |
 | ---------- | -------- |
 | `#minecraft:all` | Commands every player may use |
-| `#minecraft:moderators` | No commands of its own |
+| `#minecraft:moderators` | No vanilla commands by default; includes moderator management authorities. Steel also grants `/perms` here by default |
 | `#minecraft:gamemasters` | Most gameplay commands |
 | `#minecraft:admins` | Administrative commands |
 | `#minecraft:owners` | Full server operator |
@@ -109,25 +109,21 @@ op_group = "owners"
 command_block_groups = ["gamemasters"]
 ```
 
-Every player receives `all` because it is listed in `default_groups`. `op_group` is the group assigned by `/op`, and `command_block_groups` lists the groups granted to command blocks. Both can be changed at runtime with `/perms groups op set` and `/perms groups command_block add|remove`.
+Every player receives `all` because it is listed in `default_groups`. `op_group` is the group assigned by `/op`, and `command_block_groups` lists the groups granted to command blocks. They can be changed at runtime with `/perms groups op set` and `/perms groups command_block|default add|remove`.
 
 Add server roles as additional tables named `[groups.<name>]`. Each group can contain permission rules, collection references, metadata, and parent groups to inherit from. A [complete example](#complete-example) later on this page shows how these pieces fit together.
 
-:::caution
-Do not put `op_group` in `default_groups` unless every player should receive operator permissions.
-:::
-
 ## Vanilla Groups
 
-Steel mirrors the five vanilla permission levels as explicit groups. Each level inherits from the level below it and adds the collection of its own commands:
+Steel mirrors the five vanilla permission levels as explicit groups. Each level inherits from the level below it and adds the collection for that level:
 
-| Group | Inherits | Adds |
-| ----- | -------- | ---- |
-| `all` | — | `#minecraft:all` |
-| `moderators` | `all` | — |
-| `gamemasters` | `moderators` | `#minecraft:gamemasters` |
-| `admins` | `gamemasters` | `#minecraft:admins` |
-| `owners` | `admins` | `#minecraft:owners` |
+| Vanilla level | Group | Inherits | Adds |
+| --- | ----- | -------- | ---- |
+| 0 | `all` | — | `#minecraft:all` |
+| 1 | `moderators` | `all` | `#minecraft:moderators` |
+| 2 | `gamemasters` | `moderators` | `#minecraft:gamemasters` |
+| 3 | `admins` | `gamemasters` | `#minecraft:admins` |
+| 4 | `owners` | `admins` | `#minecraft:owners` |
 
 Because inheritance is transitive, `owners` receives the collections of every level below it. The groups live in `groups.toml` and are read from there; the collections they reference are provided by the server.
 
@@ -198,7 +194,7 @@ Adding a collection member requires the added member's authority in addition to 
 
 Each vanilla level above `all` carries the authorities for its own permissions, its collection, its group, and metadata. `minecraft:admins` also carries `steel:permission.group.all`, so `admins` and `owners` can manage the default group. Levels inherit downward, so `admins` can manage `admins`, `gamemasters`, `moderators`, `all`, and their permissions, but not `owners`. `owners` also receives `steel:permission.manage.*` and `steel:permission.group.*` in its `minecraft:owners` collection, so it can administer everything including future plugin keys. `all` receives no management authority.
 
-Permissions declared by code also grant their matching `steel:permission.manage.<namespace>.<path>` authority in the same collection. This covers built-in Steel commands and permissions contributed with `CommandRegistry::declare_permission`, including plugin contributions, so they can be edited with `/perms` without adding authorities by hand.
+Permissions declared by code also grant their matching `steel:permission.manage.<namespace>.<path>` authority in the same collection. This covers built-in Steel commands and permissions declared by code, so they can be edited with `/perms` without adding authorities by hand.
 
 A management authority authorizes itself: editing `steel:permission.manage.minecraft.command.give` requires that same key, not a nested `steel:permission.manage.steel.permission.manage...` key. This also applies to generated authorities such as `steel:permission.manage.steel.permission.group.admins`.
 

@@ -35,17 +35,28 @@ To register this new command, the module and its `registration()` function can b
 ```rust
 pub(crate) fn create_registered_dispatcher(
     extension_commands: CommandRegistry,
+    permissions: &mut PermissionManager,
 ) -> Result<RegisteredCommandDispatcher<CommandSource>, CommandRegistrationError> {
     let mut builder = CommandDispatcherBuilder::new();
-    builder.declare_permission(ENTITY_SELECTOR_PERMISSION_KEY)?;
-    builder.declare_permission(ENTITY_SELECTOR_ADVANCED_PERMISSION_KEY)?;
+    permissions.declare_permission(ENTITY_SELECTOR_PERMISSION)?;
+    permissions.declare_permission(ENTITY_SELECTOR_ADVANCED_PERMISSION)?;
     // Administrative wildcards stay valid at runtime but are not autocomplete candidates.
-    builder.declare_permission(perms::METADATA_PERMISSION)?;
+    permissions.declare_permission(perms::METADATA_PERMISSION)?;
     // other commands...
     builder.register(greet::registration())?;
     //
     builder.extend(extension_commands.into_inner())?;
-    builder.build_with_permissions()
+    let registered = {
+        let declared_collections = permissions
+            .declaring_collections()
+            .ok_or(CommandRegistrationError::PermissionManagerNotDeclaring)?;
+        builder.build_with_permissions(declared_collections)?
+    };
+    permissions.apply_command_declarations(
+        registered.permissions.iter().cloned(),
+        registered.collection_contributions(),
+    )?;
+    Ok(registered)
 }
 ```
 

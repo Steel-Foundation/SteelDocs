@@ -1,6 +1,6 @@
 ---
 title: Command Permissions
-description: How SteelMC commands are built and registered.
+description: How SteelMC command permissions are declared and evaluated.
 ---
 
 This tutorial will teach you how permissions are defined and how to create custom permissions.
@@ -107,26 +107,30 @@ pub(super) fn registration() -> CommandRegistration<CommandSource> {
 
 Commands that declare no collection contribute to `minecraft:owners`. Because the vanilla groups inherit one another, a command declared for `minecraft:gamemasters` is also received by `admins` and `owners`. This controls only which collection grants the command; it does not change the derived permission key.
 
-### Contributing to a Collection without a Command
+### Declaring extra permissions
 
-A plugin can declare arbitrary permissions and collection members at startup, including in the built-in collections, without registering a command. Use `CommandRegistry::declare_permission` with a `PermissionDeclaration`:
+A command can declare additional permissions that should be granted alongside it. For example, `/invsee` grants read access through its command permission and adds a separate edit permission to the same collection:
 
-```rust ins={3,4,5,8,9,10,11}
-let mut registry = CommandRegistry::new();
-registry.declare_permission(
-    PermissionDeclaration::new("myplugin:moderation.kick")
-        .grant_permission_to(GAMEMASTERS_COLLECTION),
-)?;
-registry.declare_permission(
-    PermissionDeclaration::new("myplugin:build.place")
-        .in_collection(Identifier::new("myplugin", "build"))
-        .grant_collection_to(GAMEMASTERS_COLLECTION),
-)?;
+```rust
+pub(super) fn registration() -> CommandRegistration<CommandSource> {
+    let id = Identifier::from_steel("invsee");
+    let (access_permission, modify_permission) = invsee_permissions();
+    CommandRegistration::new(id, move |_| command(modify_permission))
+        .permission(access_permission)
+        .collection_permission(MODIFY_PERMISSION)
+}
 ```
 
-- `PermissionDeclaration::new` validates the key and makes it discoverable by `/perms`.
-- `in_collection` makes the permission a managed member of that collection, creating it when absent. The matching `steel:permission.manage.<namespace>.<path>` authority is added alongside it.
-- `grant_permission_to` adds the permission directly to an existing collection, including a generated vanilla collection.
-- `grant_collection_to` references the collection declared with `in_collection` from another collection. It requires `in_collection` to have been set.
+`collection_permission` adds a permission to the command's collection (or to `minecraft:owners` when no collection is declared). The matching `steel:permission.manage.<namespace>.<path>` authority is added alongside it.
+
+For permissions that are not tied to a command, declare them on the `PermissionManager` during the declaration phase and add them to a collection explicitly:
+
+```rust
+permissions.declare_permission(Identifier::new("myplugin", "moderation.kick"))?;
+permissions
+    .collection_mut(&GAMEMASTERS_COLLECTION)?
+    .expect("gamemasters collection should exist")
+    .push_managed_permission(Identifier::new("myplugin", "moderation.kick"));
+```
 
 These declarations are rebuilt at every startup and are never persisted. A collection with the same id in `config/permission/collections.toml` replaces the code-declared collection entirely, so configuration has final say.
