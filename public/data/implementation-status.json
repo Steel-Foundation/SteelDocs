@@ -2,8 +2,8 @@
   "meta": {
     "source": "nightly",
     "steel_version": "0.17.2+mc26.3",
-    "steel_commit": "e61401f38cf73f4c41ab0fc629495bd6d41005e6",
-    "steel_committed_at": "2026-12-14T20:35:03Z",
+    "steel_commit": "a681cc29575a15026e94762f61b22606155fdd10",
+    "steel_committed_at": "2026-12-15T01:15:51+01:00",
     "latest_release": "v0.17.2+mc26.3"
   },
   "blocks": {
@@ -9568,10 +9568,7 @@
     },
     "/locate": {
       "implemented": true,
-      "todos": [
-        "Add `locate biome` once Steel has an asynchronous closest-biome search.",
-        "Add `locate poi` once Steel has a point-of-interest manager."
-      ],
+      "todos": [],
       "entries": [
         "/locate"
       ],
