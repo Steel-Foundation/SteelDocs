@@ -2,8 +2,8 @@
   "meta": {
     "source": "nightly",
     "steel_version": "0.17.2+mc26.3",
-    "steel_commit": "54f020d94ae7c7314e63447dc98bd88ae041a10a",
-    "steel_committed_at": "2026-12-17T01:52:35+01:00",
+    "steel_commit": "1f3a573eab832e786d64cb00d92ef5c94d7df40e",
+    "steel_committed_at": "2026-12-17T01:17:41Z",
     "latest_release": "v0.17.2+mc26.3"
   },
   "blocks": {
@@ -9998,22 +9998,26 @@
       "new_in_nightly": []
     },
     "/banlist": {
-      "implemented": false,
+      "implemented": true,
       "todos": [],
       "entries": [
         "/banlist"
       ],
       "released": [],
-      "new_in_nightly": []
+      "new_in_nightly": [
+        "/banlist"
+      ]
     },
     "/ban": {
-      "implemented": false,
+      "implemented": true,
       "todos": [],
       "entries": [
         "/ban"
       ],
       "released": [],
-      "new_in_nightly": []
+      "new_in_nightly": [
+        "/ban"
+      ]
     },
     "/deop": {
       "implemented": true,
@@ -10038,13 +10042,15 @@
       "new_in_nightly": []
     },
     "/pardon": {
-      "implemented": false,
+      "implemented": true,
       "todos": [],
       "entries": [
         "/pardon"
       ],
       "released": [],
-      "new_in_nightly": []
+      "new_in_nightly": [
+        "/pardon"
+      ]
     },
     "/pardon-ip": {
       "implemented": false,
