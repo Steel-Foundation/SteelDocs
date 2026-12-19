@@ -1,18 +1,46 @@
 ---
 import DefaultFooter from "@astrojs/starlight/components/Footer.astro";
+
+const t = Astro.locals.t;
+const mail = t("contactMail");
+const lang = Astro.currentLocale && Astro.currentLocale !== "en" ? `/${Astro.currentLocale}` : "";
 ---
 
 <DefaultFooter />
+<p class="contact">
+  <a href={`${lang}/contact/`}>&nbsp;{t("contact.footer")}</a>
+</p>
 <p class="logo-credit">
   SteelMC logo by <span>colonthreeing</span>.
 </p>
 
 <style>
+  .contact,
   .logo-credit {
-    margin-block: 1.5rem;
     text-align: center;
     color: var(--sl-color-gray-3);
     font-size: var(--sl-text-xs);
+  }
+
+  .contact {
+    margin-block: 1.5rem 0.25rem;
+  }
+
+  .contact a {
+    color: inherit;
+    text-decoration: none;
+  }
+
+  .contact a:first-child {
+    font-weight: 600;
+  }
+
+  .contact a:hover {
+    text-decoration: underline;
+  }
+
+  .logo-credit {
+    margin-block: 0 1.5rem;
   }
 
   .logo-credit span {
