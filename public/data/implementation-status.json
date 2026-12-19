@@ -2,8 +2,8 @@
   "meta": {
     "source": "nightly",
     "steel_version": "0.17.3+mc26.3",
-    "steel_commit": "91c09b5be123fc76e0053513d93868ccd4bcd7db",
-    "steel_committed_at": "2026-12-19T16:33:56+01:00",
+    "steel_commit": "668e08b272b5bac003504b1626215ab849fc726e",
+    "steel_committed_at": "2026-12-19T16:50:05+01:00",
     "latest_release": "v0.17.3+mc26.3"
   },
   "blocks": {
@@ -9797,13 +9797,15 @@
       "new_in_nightly": []
     },
     "/spectate": {
-      "implemented": false,
+      "implemented": true,
       "todos": [],
       "entries": [
         "/spectate"
       ],
       "released": [],
-      "new_in_nightly": []
+      "new_in_nightly": [
+        "/spectate"
+      ]
     },
     "/spreadplayers": {
       "implemented": false,
