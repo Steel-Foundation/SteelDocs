@@ -2,9 +2,9 @@
   "meta": {
     "source": "nightly",
     "steel_version": "0.17.3+mc26.3",
-    "steel_commit": "2f45e16d04582e7dc728e333874f6d1fb2b18d31",
-    "steel_committed_at": "2026-12-18T23:48:50+01:00",
-    "latest_release": "v0.17.2+mc26.3"
+    "steel_commit": "e50542b5dc7caceff61cef366f4bd6bed7b789f4",
+    "steel_committed_at": "2026-12-19T01:47:09+01:00",
+    "latest_release": "v0.17.3+mc26.3"
   },
   "blocks": {
     "GrassBlock": {
@@ -4467,13 +4467,15 @@
       "new_in_nightly": []
     },
     "DecoratedPotBlock": {
-      "implemented": false,
+      "implemented": true,
       "todos": [],
       "entries": [
         "decorated_pot"
       ],
       "released": [],
-      "new_in_nightly": []
+      "new_in_nightly": [
+        "decorated_pot"
+      ]
     },
     "CrafterBlock": {
       "implemented": false,
@@ -9284,11 +9286,11 @@
     "/execute": {
       "implemented": true,
       "todos": [
+        "Add bossbar after Steel has a persistent custom-bossbar manager.",
+        "Add entity after live entity NBT can reload every command-visible field.",
         "Add items after every vanilla command-slot provider and container inventory is",
         "Add predicate and function after their runtime registries are ported.",
-        "Restore Steel stopwatch conditions with the stopwatch command system.",
-        "Add bossbar after Steel has a persistent custom-bossbar manager.",
-        "Add entity after live entity NBT can reload every command-visible field."
+        "Restore Steel stopwatch conditions with the stopwatch command system."
       ],
       "entries": [
         "/execute"
@@ -9404,10 +9406,10 @@
       "entries": [
         "/effect"
       ],
-      "released": [],
-      "new_in_nightly": [
+      "released": [
         "/effect"
-      ]
+      ],
+      "new_in_nightly": []
     },
     "/me": {
       "implemented": true,
@@ -9696,10 +9698,10 @@
       "entries": [
         "/ride"
       ],
-      "released": [],
-      "new_in_nightly": [
+      "released": [
         "/ride"
-      ]
+      ],
+      "new_in_nightly": []
     },
     "/rotate": {
       "implemented": false,
@@ -10003,10 +10005,10 @@
       "entries": [
         "/banlist"
       ],
-      "released": [],
-      "new_in_nightly": [
+      "released": [
         "/banlist"
-      ]
+      ],
+      "new_in_nightly": []
     },
     "/ban": {
       "implemented": true,
@@ -10014,10 +10016,10 @@
       "entries": [
         "/ban"
       ],
-      "released": [],
-      "new_in_nightly": [
+      "released": [
         "/ban"
-      ]
+      ],
+      "new_in_nightly": []
     },
     "/deop": {
       "implemented": true,
@@ -10047,10 +10049,10 @@
       "entries": [
         "/pardon"
       ],
-      "released": [],
-      "new_in_nightly": [
+      "released": [
         "/pardon"
-      ]
+      ],
+      "new_in_nightly": []
     },
     "/pardon-ip": {
       "implemented": false,
