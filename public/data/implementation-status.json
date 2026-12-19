@@ -2,8 +2,8 @@
   "meta": {
     "source": "nightly",
     "steel_version": "0.17.3+mc26.3",
-    "steel_commit": "b4693e07220779124e66d2b14df5bf72af514b6e",
-    "steel_committed_at": "2026-12-19T18:43:24+01:00",
+    "steel_commit": "aad73f04f9f97b45698f3b7d0752e4b74f4454b2",
+    "steel_committed_at": "2026-12-19T19:50:15+01:00",
     "latest_release": "v0.17.3+mc26.3"
   },
   "blocks": {
@@ -9288,11 +9288,11 @@
     "/execute": {
       "implemented": true,
       "todos": [
+        "Add bossbar after Steel has a persistent custom-bossbar manager.",
+        "Add entity after live entity NBT can reload every command-visible field.",
         "Add items after every vanilla command-slot provider and container inventory is",
         "Add predicate and function after their runtime registries are ported.",
-        "Restore Steel stopwatch conditions with the stopwatch command system.",
-        "Add bossbar after Steel has a persistent custom-bossbar manager.",
-        "Add entity after live entity NBT can reload every command-visible field."
+        "Restore Steel stopwatch conditions with the stopwatch command system."
       ],
       "entries": [
         "/execute"
