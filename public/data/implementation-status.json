@@ -2,8 +2,8 @@
   "meta": {
     "source": "nightly",
     "steel_version": "0.17.3+mc26.3",
-    "steel_commit": "aad73f04f9f97b45698f3b7d0752e4b74f4454b2",
-    "steel_committed_at": "2026-12-19T19:50:15+01:00",
+    "steel_commit": "7f55ae197e3fb4199b0dfe1c58fda18d24d2f451",
+    "steel_committed_at": "2026-12-20T00:55:09+01:00",
     "latest_release": "v0.17.3+mc26.3"
   },
   "blocks": {
@@ -7773,13 +7773,17 @@
       "new_in_nightly": []
     },
     "CrossbowItem": {
-      "implemented": false,
-      "todos": [],
+      "implemented": true,
+      "todos": [
+        "Fire SHOT_CROSSBOW here once advancement criterion listeners are implemented"
+      ],
       "entries": [
         "crossbow"
       ],
       "released": [],
-      "new_in_nightly": []
+      "new_in_nightly": [
+        "crossbow"
+      ]
     },
     "InstrumentItem": {
       "implemented": false,
