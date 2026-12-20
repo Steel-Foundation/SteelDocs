@@ -2,8 +2,8 @@
   "meta": {
     "source": "nightly",
     "steel_version": "0.17.3+mc26.3",
-    "steel_commit": "4d9c945a06e34c4db1e53f2dc1db558f8e762eb1",
-    "steel_committed_at": "2026-12-20T01:22:40+01:00",
+    "steel_commit": "967073d8de9542cfb7458e31b3d1c31ca6556e48",
+    "steel_committed_at": "2026-12-20T17:42:18+01:00",
     "latest_release": "v0.17.3+mc26.3"
   },
   "blocks": {
@@ -1158,8 +1158,7 @@
     "FireBlock": {
       "implemented": true,
       "todos": [
-        "Include adjacent flammable blocks once the flammability system exists.",
-        "Implement vanilla random tick behavior for fire spreading and aging"
+        "Read INCREASED_FIRE_BURNOUT once environment attributes land."
       ],
       "entries": [
         "fire"
