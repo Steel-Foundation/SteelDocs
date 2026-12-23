@@ -2,8 +2,8 @@
   "meta": {
     "source": "nightly",
     "steel_version": "0.17.3+mc26.3",
-    "steel_commit": "44c1343c9b4ba581079b266fc1cb172b06f2fd7e",
-    "steel_committed_at": "2026-12-23T03:17:25+01:00",
+    "steel_commit": "85ab729d061bdd73a7160e958c7039a91ff47294",
+    "steel_committed_at": "2026-12-23T16:15:21Z",
     "latest_release": "v0.17.3+mc26.3"
   },
   "blocks": {
@@ -1201,7 +1201,9 @@
     },
     "ChestBlock": {
       "implemented": true,
-      "todos": [],
+      "todos": [
+        "Check sitting cats above the chest when combining halves"
+      ],
       "entries": [
         "chest"
       ],
@@ -4159,12 +4161,7 @@
     },
     "WeatheringCopperChestBlock": {
       "implemented": true,
-      "todos": [
-        "Implement weathering random ticks skipping right halves and chests with active viewers",
-        "Expose the weathering age to neighboring copper blocks through the shared capability",
-        "Resolve facing waterlogging and doublechest placement (including secondary use)",
-        "Normalize connected halves to the least oxidized state and reconcile waxing"
-      ],
+      "todos": [],
       "entries": [
         "copper_chest",
         "exposed_copper_chest",
@@ -4182,17 +4179,10 @@
     "CopperChestBlock": {
       "implemented": true,
       "todos": [
-        "Create the chest block entity with inventory loot table lock and custom name support",
-        "Combine connected halves into one container/ menu and check blocks and sitting cats above them",
-        "Open the chest menu award OPEN_CHEST and anger nearby piglins on interaction",
-        "Track viewers recheck them on scheduled ticks and synchronize opening through block events",
-        "Use the extracted open or close sounds for each copper chest variant",
-        "Expose container fullness to comparators and update neighbors after removal",
-        "Reject pathfinding through copper chests for every path computation type",
+        "Check sitting cats above the chest when combining halves",
+        "Anger nearby piglins on interaction",
         "Support facing rotation and mirroring for structure transforms",
-        "Provide copperblock conversion with connected half and oxidation normalization",
-        "Resolve facing waterlogging and doublechest placement (including secondary use)",
-        "Normalize connected halves to the least oxidized state and reconcile waxing"
+        "Provide copperblock conversion with connected half and oxidation normalization"
       ],
       "entries": [
         "waxed_copper_chest",
@@ -9291,11 +9281,11 @@
     "/execute": {
       "implemented": true,
       "todos": [
-        "Add bossbar after Steel has a persistent custom-bossbar manager.",
-        "Add entity after live entity NBT can reload every command-visible field.",
         "Add items after every vanilla command-slot provider and container inventory is",
         "Add predicate and function after their runtime registries are ported.",
-        "Restore Steel stopwatch conditions with the stopwatch command system."
+        "Restore Steel stopwatch conditions with the stopwatch command system.",
+        "Add bossbar after Steel has a persistent custom-bossbar manager.",
+        "Add entity after live entity NBT can reload every command-visible field."
       ],
       "entries": [
         "/execute"
