@@ -2,8 +2,8 @@
   "meta": {
     "source": "nightly",
     "steel_version": "0.17.3+mc26.3",
-    "steel_commit": "b387f8acc2a145ea2bb6e73ef85cac1889496bde",
-    "steel_committed_at": "2026-12-26T03:26:10+01:00",
+    "steel_commit": "3eb68e6b170fc8775f48bef57222f050cb82b9c9",
+    "steel_committed_at": "2026-12-26T14:13:04+01:00",
     "latest_release": "v0.17.3+mc26.3"
   },
   "blocks": {
@@ -8605,9 +8605,7 @@
     },
     "Minecart": {
       "implemented": true,
-      "todos": [
-        "implement getPickResult."
-      ],
+      "todos": [],
       "entries": [
         "minecart"
       ],
@@ -8924,9 +8922,7 @@
     },
     "MinecartSpawner": {
       "implemented": true,
-      "todos": [
-        "implement getPickResult."
-      ],
+      "todos": [],
       "entries": [
         "spawner_minecart"
       ],
@@ -9031,7 +9027,6 @@
     "MinecartTNT": {
       "implemented": true,
       "todos": [
-        "implement getPickResult.",
         "override `hurt` to explode immediately when the direct entity is a burning"
       ],
       "entries": [
@@ -9281,11 +9276,11 @@
     "/execute": {
       "implemented": true,
       "todos": [
-        "Add bossbar after Steel has a persistent custom-bossbar manager.",
-        "Add entity after live entity NBT can reload every command-visible field.",
         "Add items after every vanilla command-slot provider and container inventory is",
         "Add predicate and function after their runtime registries are ported.",
-        "Restore Steel stopwatch conditions with the stopwatch command system."
+        "Restore Steel stopwatch conditions with the stopwatch command system.",
+        "Add bossbar after Steel has a persistent custom-bossbar manager.",
+        "Add entity after live entity NBT can reload every command-visible field."
       ],
       "entries": [
         "/execute"
