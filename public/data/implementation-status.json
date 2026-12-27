@@ -2,8 +2,8 @@
   "meta": {
     "source": "nightly",
     "steel_version": "0.17.3+mc26.3",
-    "steel_commit": "106ad7aac91c29046bd36622c227d1568defbb74",
-    "steel_committed_at": "2026-12-26T22:54:29+01:00",
+    "steel_commit": "04425ff85768295e6b419dbf18c08153e3bb92be",
+    "steel_committed_at": "2026-12-27T04:05:08+01:00",
     "latest_release": "v0.17.3+mc26.3"
   },
   "blocks": {
@@ -2185,13 +2185,17 @@
       "new_in_nightly": []
     },
     "BrewingStandBlock": {
-      "implemented": false,
-      "todos": [],
+      "implemented": true,
+      "todos": [
+        "Handle preparation failures without reporting an empty inventory."
+      ],
       "entries": [
         "brewing_stand"
       ],
       "released": [],
-      "new_in_nightly": []
+      "new_in_nightly": [
+        "brewing_stand"
+      ]
     },
     "CauldronBlock": {
       "implemented": true,
