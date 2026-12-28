@@ -1,8 +1,6 @@
 ---
 title: Steel Commands
 description: Commands added by Steel that are not part of vanilla Minecraft.
-sidebar:
-  order: 4
 ---
 
 Steel adds a small set of commands on top of vanilla Minecraft. For vanilla command syntax and behavior, see the [Minecraft Wiki command list](https://minecraft.wiki/w/Commands#Available_in_Java_Edition).

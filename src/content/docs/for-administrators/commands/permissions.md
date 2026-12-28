@@ -1,8 +1,6 @@
 ---
 title: Permission Commands
 description: Inspect and manage SteelMC permissions, groups, collections, inheritance, and metadata with /perms.
-sidebar:
-  order: 2
 ---
 
 `/perms` manages permissions while the server is running. It has four scopes and a top-level reload:

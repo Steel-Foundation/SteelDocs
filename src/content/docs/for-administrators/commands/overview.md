@@ -1,8 +1,6 @@
 ---
 title: Command Reference
 description: Conventions and detailed references for SteelMC commands.
-sidebar:
-  order: 1
 ---
 
 This section documents SteelMC command families that need more than a short syntax list. Each reference explains what an operation changes, which permissions it requires, and how to use it safely.

@@ -207,29 +207,7 @@ Native builds can't be executed on other machines, only in the same one where th
 
 #### Build Features
 
-Steel supports optional build features that can be enabled with `--features`:
-
-```bash
-# Enable deadlock detection (debug only)
-cargo build-native --features deadlock_detection
-
-# Enable heap profiling with dhat
-cargo build-native --features dhat-heap
-
-# Disable the default mimalloc allocator
-cargo build-native --no-default-features
-```
-
-**Available features:**
-
-| Feature              | Description                                                               |
-| -------------------- | ------------------------------------------------------------------------- |
-| `mimalloc`           | Use mimalloc allocator (enabled by default)                               |
-| `deadlock_detection` | Enable parking_lot deadlock detection for debugging lock issues           |
-| `dhat-heap`          | Enable heap profiling with dhat                                           |
-| `tls-native`         | Forces reqwest to use tls-native instead of rustls(Obligatory on Android) |
-
-**Deadlock Detection** is particularly useful during development if you're experiencing hangs or suspect lock-related issues. When enabled, parking_lot will detect potential deadlocks and panic with diagnostic information.
+Steel supports optional compile-time features flags to customize your build, such as deadlock detection, heap profiling and etc. More about feature flags [here.](../../reference/feature-flags)
 
 ### Running the Server
 After building the binary from source you can run it using:

@@ -5,7 +5,7 @@ sidebar:
   order: 3
 ---
 
-SteelMC [world](../../../reference/terminology#world) configuration is done through a TOML file located at `config/worlds.toml`. This page documents all world,
+SteelMC world configuration is done through a TOML file located at `config/worlds.toml`. This page documents all [world](../../../reference/terminology#world),
 [domain](../../../reference/terminology#domain), [world generator](../../../reference/terminology#world-generator) and storage options.
 
 ## Basic Settings
@@ -25,10 +25,9 @@ Valid gamemodes are `survival`, `creative`, `adventure` and `spectator`.
 Valid difficulties are `peaceful`, `easy`, `normal` and `hard`.
 
 :::caution
-Read this section if Steel's terminology is unfamiliar.
+Unfortunately, Mojang is not consistent about using the same terms in their codebase. `World`, `level` and `map` can describe the same thing internally. Steel also adds some [Multiverse](https://modrinth.com/plugin/multiverse-core) functionality natively. To describe this clearly, Steel introduced a new term: domains. Read this [glossary](../../../reference/terminology) if Steel's terminology is unfamiliar to you.
+It also covers [dimension](../../../reference/terminology#dimension) and [world generator](../../../reference/terminology#world-generator), which are used below.
 :::
-Unfortunately, Mojang is not consistent about using the same terms in their codebase. `World`, `level` and `map` can describe the same thing internally. Steel also adds some [Multiverse](https://modrinth.com/plugin/multiverse-core) functionality natively. To describe this clearly, Steel introduced a new term: domains.
-The glossary also covers [dimension](../../../reference/terminology#dimension) and [world generator](../../../reference/terminology#world-generator), which are used below.
 
 ## Domains
 
