@@ -21,9 +21,11 @@ These flags control the main server executable.
 | `stand-alone`         | No      | Embeds the default favicon and writes it when the configured favicon file is missing.                                                   |
 | `deadlock_detection`  | No      | Enables `parking_lot` deadlock detection for debugging.                                                                                 |
 | `dhat-heap`           | No      | Enables the DHAT heap profiler for memory analysis. This replaces MiMalloc as the global allocator when both are enabled.               |
-| `spawn_chunk_display` | No      | Shows a colored terminal grid while startup spawn chunks are generated.                                                                 |
 | `slow_chunk_gen`      | No      | Slows chunk generation during spawn preparation and forwards `steel-core/slow_chunk_gen`; useful for observing the spawn chunk display. |
 | `jaeger`              | No      | Enables OpenTelemetry tracing export through OTLP for Jaeger-compatible tracing setups.                                                 |
+| `tls-native`          | No      | Forces reqwest to use tls-native instead of rustls(Obligatory on Android).                                                              |
+
+**Deadlock Detection** is particularly useful during development if you're experiencing hangs or suspect lock-related issues. When enabled, parking_lot will detect potential deadlocks and panic with diagnostic information.
 
 ### Usage Examples
 

@@ -6,9 +6,10 @@ description: Reproducible performance benchmarks of SteelMC
 Steel's first published benchmark focuses on the work it currently does best: generating terrain. We compared a native Steel build with Fabric using [Chunky.](https://modrinth.com/plugin/chunky)\
 This article will attempt to use graphs that are as unbiased as possible to show the true results to you rather than trying to magnify the gains of Steel over Fabric.
 
-> [!TIP]
-> Fabric is the vanilla baseline.
-> Throughout this page, **Fabric** means a Minecraft Java Edition 26.2 server with Fabric Loader, Fabric API, and Chunky, but no performance mods. We use it as a repeatable stand-in for vanilla: Chunky defines a fixed pregeneration area while Minecraft's vanilla world generator does the work.
+:::tip
+Fabric is the vanilla baseline.
+Throughout this page, **Fabric** means a Minecraft Java Edition 26.2 server with Fabric Loader, Fabric API, and Chunky, but no performance mods. We use it as a repeatable stand-in for vanilla: Chunky defines a fixed pregeneration area while Minecraft's vanilla world generator does the work.
+:::
 
 On this machine, Steel generated the 10,201-chunk test area **18.8 times as fast as Fabric** across three runs.
 
@@ -146,9 +147,10 @@ The machine-readable source data used for the tables and graphs is stored alongs
 
 ## Limitations
 
->[!Caution]
->Read this before quoting the results.\
->This is a focused world-generation benchmark, not a claim that Steel is 18.8 times faster at every server workload.
+:::caution
+Read this before quoting the results.\
+This is a focused world-generation benchmark, not a claim that Steel is 18.8 times faster at every server workload.
+:::
 
 - **The repeated area is intentionally modest.** The 101-by-101 test was chosen so vanilla Fabric could be repeated three times. The 301-by-301 result demonstrates warmup effects, but it is only one run and should not be treated as a stable average.
 - **The generated work is not perfectly identical.** Steel currently disables the entity-spawning generation stage because most generated entities are not implemented. Vanilla Fabric performs that stage. Both configurations otherwise request fully generated chunks with structures and lighting.
