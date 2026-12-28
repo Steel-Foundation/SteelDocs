@@ -84,7 +84,7 @@ You can enable multiple features in one build:
 
 ```bash
 # Build with several server debugging features
-cargo build -p steel --features "deadlock_detection spawn_chunk_display slow_chunk_gen"
+cargo build -p steel --features "deadlock_detection slow_chunk_gen"
 
 # Build for a standalone-style server distribution
 cargo build -p steel --release --features stand-alone
@@ -100,7 +100,7 @@ Feature flags are package-scoped. When enabling features outside the `steel` pac
 For production servers, it is preferred to:
 
 - Keep `mimalloc` enabled unless you are profiling with `dhat-heap`.
-- Keep `deadlock_detection`, `dhat-heap`, `spawn_chunk_display`, and `slow_chunk_gen` disabled.
+- Keep `deadlock_detection`, `dhat-heap`, `tls-native`, and `slow_chunk_gen` disabled.
 - Enable `stand-alone` only when you want the server binary to provide the default favicon file.
 - Enable `jaeger` only when you have an OTLP tracing collector configured.
 - Use `fmt` and `minecraft-src` for development and generated-code validation, not normal production builds.
