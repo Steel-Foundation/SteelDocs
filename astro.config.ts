@@ -149,6 +149,11 @@ export default defineConfig({
                 es: "Bloques",
                 de: "Blöcke",
               },
+              entities: {
+                en: "Entities",
+                es: "Entidades",
+                de: "Entitäten",
+              },
               items: {
                 en: "Items",
                 es: "Objetos",
@@ -179,6 +184,10 @@ export default defineConfig({
               "for-developers/start-contributing",
               "for-developers/network/overview",
               "for-developers/tools/steel_extractor",
+              "for-developers/entities/layers-and-components",
+              "for-developers/entities/creating-entities",
+              "for-developers/entities/architecture",
+              "for-developers/entities/overview",
             ],
           ),
         },

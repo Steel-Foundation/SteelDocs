@@ -35,18 +35,28 @@ To register this new command, the module and its `registration()` function can b
 ```rust
 pub(crate) fn create_registered_dispatcher(
     extension_commands: CommandRegistry,
+    permissions: &mut PermissionManager,
 ) -> Result<RegisteredCommandDispatcher<CommandSource>, CommandRegistrationError> {
     let mut builder = CommandDispatcherBuilder::new();
-    builder.declare_permission(ENTITY_SELECTOR_PERMISSION_KEY)?;
-    builder.declare_permission(ENTITY_SELECTOR_ADVANCED_PERMISSION_KEY)?;
-    builder.declare_permission(perms::MANAGE_ALL_PERMISSION)?;
-    builder.declare_permission(perms::GROUP_ALL_PERMISSION)?;
-    builder.declare_permission(perms::METADATA_PERMISSION)?;
+    permissions.declare_permission(ENTITY_SELECTOR_PERMISSION)?;
+    permissions.declare_permission(ENTITY_SELECTOR_ADVANCED_PERMISSION)?;
+    // Administrative wildcards stay valid at runtime but are not autocomplete candidates.
+    permissions.declare_permission(perms::METADATA_PERMISSION)?;
     // other commands...
     builder.register(greet::registration())?;
     //
     builder.extend(extension_commands.into_inner())?;
-    builder.build_with_permissions()
+    let registered = {
+        let declared_collections = permissions
+            .declaring_collections()
+            .ok_or(CommandRegistrationError::PermissionManagerNotDeclaring)?;
+        builder.build_with_permissions(declared_collections)?
+    };
+    permissions.apply_command_declarations(
+        registered.permissions.iter().cloned(),
+        registered.collection_contributions(),
+    )?;
+    Ok(registered)
 }
 ```
 
@@ -174,16 +184,16 @@ Running just `/player` should give us an error:
 ![Running `/player`](../../../../assets/commands/complex_command_2.png)
 
 :::note
-To make our command executable by anyone, we could use the `default_access()` method during the command's registration:
+To make our command executable by anyone, declare the `minecraft:all` collection so every player receives its derived permission:
 
 ```rust ins={3}
 pub(super) fn registration() -> CommandRegistration<CommandSource> {
     CommandRegistration::new(Identifier::new("example", "player"), |_| command())
-        .default_access()
+        .permission_collection(ALL_COLLECTION)
 }
 ```
 
-Permissions are explained in greated detail in [Command Permissions](../04-permissions).
+Permissions are explained in greater detail in [Command Permissions](../04-permissions).
 :::
 
 Let's add the other subcommand called `find`, this time adding a string *word* argument. This time, we add an argument node after our subcommand node:

@@ -1,10 +1,10 @@
 {
   "meta": {
     "source": "nightly",
-    "steel_version": "0.17.2+mc26.3",
-    "steel_commit": "05a268720b3a8df9a779e1202a02275ab97491e3",
-    "steel_committed_at": "2026-12-06T23:03:09+01:00",
-    "latest_release": "v0.17.2+mc26.3"
+    "steel_version": "0.17.3+mc26.3",
+    "steel_commit": "d0849d55498bee998998b6ef024e26b8341a22b0",
+    "steel_committed_at": "2026-12-27T15:36:11+01:00",
+    "latest_release": "v0.17.3+mc26.3"
   },
   "blocks": {
     "GrassBlock": {
@@ -1158,8 +1158,7 @@
     "FireBlock": {
       "implemented": true,
       "todos": [
-        "Include adjacent flammable blocks once the flammability system exists.",
-        "Implement vanilla random tick behavior for fire spreading and aging"
+        "Read INCREASED_FIRE_BURNOUT once environment attributes land."
       ],
       "entries": [
         "fire"
@@ -1203,7 +1202,7 @@
     "ChestBlock": {
       "implemented": true,
       "todos": [
-        "Preserve vanilla access ordering so loot-generation contention"
+        "Check sitting cats above the chest when combining halves"
       ],
       "entries": [
         "chest"
@@ -2186,13 +2185,17 @@
       "new_in_nightly": []
     },
     "BrewingStandBlock": {
-      "implemented": false,
-      "todos": [],
+      "implemented": true,
+      "todos": [
+        "Handle preparation failures without reporting an empty inventory."
+      ],
       "entries": [
         "brewing_stand"
       ],
       "released": [],
-      "new_in_nightly": []
+      "new_in_nightly": [
+        "brewing_stand"
+      ]
     },
     "CauldronBlock": {
       "implemented": true,
@@ -3020,8 +3023,7 @@
       "implemented": true,
       "todos": [
         "Anger nearby piglins (PiglinAi.angerNearbyPiglins)",
-        "maybe? shulkerBoxBlockEntity.unpackLootTable(player);",
-        "Handle preparation failures without reporting an empty"
+        "maybe? shulkerBoxBlockEntity.unpackLootTable(player);"
       ],
       "entries": [
         "shulker_box",
@@ -3420,8 +3422,7 @@
     "BarrelBlock": {
       "implemented": true,
       "todos": [
-        "Anger nearby piglins (PiglinAi.angerNearbyPiglins)",
-        "Preserve vanilla access ordering so loot-generation contention"
+        "Anger nearby piglins (PiglinAi.angerNearbyPiglins)"
       ],
       "entries": [
         "barrel"
@@ -3731,7 +3732,7 @@
     "BeehiveBlock": {
       "implemented": true,
       "todos": [
-        "Implement full vanilla beehive interactions, bee release, smoke/fire handling, loot/data components, and ticking."
+        "Implement vanilla beehive interactions, bee release, smoke/fire handling, and ticking."
       ],
       "entries": [
         "bee_nest",
@@ -4164,12 +4165,7 @@
     },
     "WeatheringCopperChestBlock": {
       "implemented": true,
-      "todos": [
-        "Implement weathering random ticks skipping right halves and chests with active viewers",
-        "Expose the weathering age to neighboring copper blocks through the shared capability",
-        "Resolve facing waterlogging and doublechest placement (including secondary use)",
-        "Normalize connected halves to the least oxidized state and reconcile waxing"
-      ],
+      "todos": [],
       "entries": [
         "copper_chest",
         "exposed_copper_chest",
@@ -4187,17 +4183,10 @@
     "CopperChestBlock": {
       "implemented": true,
       "todos": [
-        "Create the chest block entity with inventory loot table lock and custom name support",
-        "Combine connected halves into one container/ menu and check blocks and sitting cats above them",
-        "Open the chest menu award OPEN_CHEST and anger nearby piglins on interaction",
-        "Track viewers recheck them on scheduled ticks and synchronize opening through block events",
-        "Use the extracted open or close sounds for each copper chest variant",
-        "Expose container fullness to comparators and update neighbors after removal",
-        "Reject pathfinding through copper chests for every path computation type",
+        "Check sitting cats above the chest when combining halves",
+        "Anger nearby piglins on interaction",
         "Support facing rotation and mirroring for structure transforms",
-        "Provide copperblock conversion with connected half and oxidation normalization",
-        "Resolve facing waterlogging and doublechest placement (including secondary use)",
-        "Normalize connected halves to the least oxidized state and reconcile waxing"
+        "Provide copperblock conversion with connected half and oxidation normalization"
       ],
       "entries": [
         "waxed_copper_chest",
@@ -4471,13 +4460,15 @@
       "new_in_nightly": []
     },
     "DecoratedPotBlock": {
-      "implemented": false,
+      "implemented": true,
       "todos": [],
       "entries": [
         "decorated_pot"
       ],
       "released": [],
-      "new_in_nightly": []
+      "new_in_nightly": [
+        "decorated_pot"
+      ]
     },
     "CrafterBlock": {
       "implemented": false,
@@ -7309,7 +7300,7 @@
     "EnderEyeItem": {
       "implemented": true,
       "todos": [
-        "implement advancment"
+        "trigger USED_ENDER_EYE once advancement criteria exist."
       ],
       "entries": [
         "ender_eye"
@@ -7775,13 +7766,17 @@
       "new_in_nightly": []
     },
     "CrossbowItem": {
-      "implemented": false,
-      "todos": [],
+      "implemented": true,
+      "todos": [
+        "Fire SHOT_CROSSBOW here once advancement criterion listeners are implemented"
+      ],
       "entries": [
         "crossbow"
       ],
       "released": [],
-      "new_in_nightly": []
+      "new_in_nightly": [
+        "crossbow"
+      ]
     },
     "InstrumentItem": {
       "implemented": false,
@@ -8066,7 +8061,9 @@
     },
     "MinecartChest": {
       "implemented": true,
-      "todos": [],
+      "todos": [
+        "add the `AbstractMinecart` movement and the chest container; this"
+      ],
       "entries": [
         "chest_minecart"
       ],
@@ -8208,17 +8205,21 @@
       "new_in_nightly": []
     },
     "Enderman": {
-      "implemented": false,
+      "implemented": true,
       "todos": [],
       "entries": [
         "enderman"
       ],
       "released": [],
-      "new_in_nightly": []
+      "new_in_nightly": [
+        "enderman"
+      ]
     },
     "Endermite": {
       "implemented": true,
-      "todos": [],
+      "todos": [
+        "outside spawners, vanilla also requires no player within 5"
+      ],
       "entries": [
         "endermite"
       ],
@@ -8238,7 +8239,9 @@
     },
     "ThrownEnderpearl": {
       "implemented": true,
-      "todos": [],
+      "todos": [
+        "skip this while the player's connection is not accepting"
+      ],
       "entries": [
         "ender_pearl"
       ],
@@ -8250,7 +8253,7 @@
     "EndCrystal": {
       "implemented": true,
       "todos": [
-        "Implement portal handling and fire refresh.",
+        "the fire it keeps lit in the End and the dragon fight callbacks.",
         "Notify the dragon fight (`EndCrystal.onDestroyedBy`) here and from `kill`"
       ],
       "entries": [
@@ -8312,7 +8315,9 @@
     },
     "FallingBlockEntity": {
       "implemented": true,
-      "todos": [],
+      "todos": [
+        "vanilla names falling blocks `entity.minecraft.falling_block_type` with the"
+      ],
       "entries": [
         "falling_block"
       ],
@@ -8479,7 +8484,7 @@
     "Interaction": {
       "implemented": true,
       "todos": [
-        "Trigger PLAYER_HURT_ENTITY advancement criterion trigger"
+        "trigger PLAYER_HURT_ENTITY once advancement criteria exist."
       ],
       "entries": [
         "interaction"
@@ -8501,7 +8506,6 @@
     "ItemEntity": {
       "implemented": true,
       "todos": [
-        "Check isInvulnerableToBase once the shared non-living entity hook is ported.",
         "Call item.onDestroyed() when implemented"
       ],
       "entries": [
@@ -8605,9 +8609,7 @@
     },
     "Minecart": {
       "implemented": true,
-      "todos": [
-        "Implement getPickResult."
-      ],
+      "todos": [],
       "entries": [
         "minecart"
       ],
@@ -8619,8 +8621,7 @@
     "MushroomCow": {
       "implemented": true,
       "todos": [
-        "Route server-side LightningBolt hits here once that shared entity and dispatch exist.",
-        "Replace these local transfers with the shared conversion state transfer API."
+        "`MushroomCow.thunderHit` swaps the variant once lightning bolts are ported."
       ],
       "entries": [
         "mooshroom"
@@ -8713,7 +8714,9 @@
     },
     "Pig": {
       "implemented": true,
-      "todos": [],
+      "todos": [
+        "`Pig.thunderHit` turns pigs into zombified piglins once lightning bolts and"
+      ],
       "entries": [
         "pig"
       ],
@@ -8923,9 +8926,7 @@
     },
     "MinecartSpawner": {
       "implemented": true,
-      "todos": [
-        "Implement getPickResult."
-      ],
+      "todos": [],
       "entries": [
         "spawner_minecart"
       ],
@@ -8957,8 +8958,7 @@
     "Squid": {
       "implemented": true,
       "todos": [
-        "(ageable-water-creature): vanilla `Squid extends AgeableWaterCreature`.",
-        "depending on how `LivingEntity.air_travel_vertical_friction` implements `FlyingAnimal`'s"
+        "`AgeableWaterCreature.checkSpawnObstruction` (`isUnobstructed`)"
       ],
       "entries": [
         "squid"
@@ -9031,8 +9031,7 @@
     "MinecartTNT": {
       "implemented": true,
       "todos": [
-        "Explode immediately when the direct entity is a burning `AbstractArrow`, with",
-        "Return a TNT minecart item once entity pickitem handling is wired up"
+        "override `hurt` to explode immediately when the direct entity is a burning"
       ],
       "entries": [
         "tnt_minecart"
@@ -9245,11 +9244,8 @@
     "FishingHook": {
       "implemented": true,
       "todos": [
-        "`lure_speed` and `luck` are taken from the existing rod, but auto generation fails when doing this, refer to: https://mcsrc.dev/2/26.2/net/minecraft/world/entity/projectile/FishingHook#L75",
-        "criteria triggers (advancements)",
-        "criteria triggers (advancements)",
-        "check if passing a lock is better here",
-        "check if passing a lock is better here"
+        "trigger FISHING_ROD_HOOKED once advancement criteria exist.",
+        "trigger FISHING_ROD_HOOKED once advancement criteria exist."
       ],
       "entries": [
         "fishing_bobber"
@@ -9284,11 +9280,11 @@
     "/execute": {
       "implemented": true,
       "todos": [
+        "Add bossbar after Steel has a persistent custom-bossbar manager.",
+        "Add entity after live entity NBT can reload every command-visible field.",
         "Add items after every vanilla command-slot provider and container inventory is",
         "Add predicate and function after their runtime registries are ported.",
-        "Restore Steel stopwatch conditions with the stopwatch command system.",
-        "Add bossbar after Steel has a persistent custom-bossbar manager.",
-        "Add entity after live entity NBT can reload every command-visible field."
+        "Restore Steel stopwatch conditions with the stopwatch command system."
       ],
       "entries": [
         "/execute"
@@ -9399,12 +9395,14 @@
       "new_in_nightly": []
     },
     "/effect": {
-      "implemented": false,
+      "implemented": true,
       "todos": [],
       "entries": [
         "/effect"
       ],
-      "released": [],
+      "released": [
+        "/effect"
+      ],
       "new_in_nightly": []
     },
     "/me": {
@@ -9566,10 +9564,7 @@
     },
     "/locate": {
       "implemented": true,
-      "todos": [
-        "Add `locate biome` once Steel has an asynchronous closest-biome search.",
-        "Add `locate poi` once Steel has a point-of-interest manager."
-      ],
+      "todos": [],
       "entries": [
         "/locate"
       ],
@@ -9614,13 +9609,15 @@
       "new_in_nightly": []
     },
     "/particle": {
-      "implemented": false,
+      "implemented": true,
       "todos": [],
       "entries": [
         "/particle"
       ],
       "released": [],
-      "new_in_nightly": []
+      "new_in_nightly": [
+        "/particle"
+      ]
     },
     "/place": {
       "implemented": false,
@@ -9692,12 +9689,14 @@
       "new_in_nightly": []
     },
     "/ride": {
-      "implemented": false,
+      "implemented": true,
       "todos": [],
       "entries": [
         "/ride"
       ],
-      "released": [],
+      "released": [
+        "/ride"
+      ],
       "new_in_nightly": []
     },
     "/rotate": {
@@ -9794,13 +9793,15 @@
       "new_in_nightly": []
     },
     "/spectate": {
-      "implemented": false,
+      "implemented": true,
       "todos": [],
       "entries": [
         "/spectate"
       ],
       "released": [],
-      "new_in_nightly": []
+      "new_in_nightly": [
+        "/spectate"
+      ]
     },
     "/spreadplayers": {
       "implemented": false,
@@ -9997,21 +9998,25 @@
       "new_in_nightly": []
     },
     "/banlist": {
-      "implemented": false,
+      "implemented": true,
       "todos": [],
       "entries": [
         "/banlist"
       ],
-      "released": [],
+      "released": [
+        "/banlist"
+      ],
       "new_in_nightly": []
     },
     "/ban": {
-      "implemented": false,
+      "implemented": true,
       "todos": [],
       "entries": [
         "/ban"
       ],
-      "released": [],
+      "released": [
+        "/ban"
+      ],
       "new_in_nightly": []
     },
     "/deop": {
@@ -10037,12 +10042,14 @@
       "new_in_nightly": []
     },
     "/pardon": {
-      "implemented": false,
+      "implemented": true,
       "todos": [],
       "entries": [
         "/pardon"
       ],
-      "released": [],
+      "released": [
+        "/pardon"
+      ],
       "new_in_nightly": []
     },
     "/pardon-ip": {

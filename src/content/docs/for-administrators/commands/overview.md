@@ -10,9 +10,10 @@ This section documents SteelMC command families that need more than a short synt
 ## Command Index
 
 - [`/perms`](../permissions) — inspect and manage player rules, groups, inheritance, defaults, and metadata
+- [Steel-specific commands](../steel-commands) — commands added by Steel that do not exist in vanilla Minecraft
 - [Server Console](../console) — keyboard shortcuts, history, reverse search, completion, and graceful shutdown
 
-Vanilla commands follow their normal Minecraft syntax. Until a command has Steel-specific behavior that needs its own reference, use the [Minecraft Wiki command list](https://minecraft.wiki/w/Commands#List_and_summary_of_commands).
+Vanilla commands follow their normal Minecraft syntax. Until a command has Steel-specific behavior that needs its own reference, use the [Minecraft Wiki command list](https://minecraft.wiki/w/Commands#Available_in_Java_Edition).
 
 ## Reading Command Syntax
 
@@ -35,7 +36,7 @@ Player target arguments can accept a player name or a compatible Minecraft targe
 Most commands derive a permission from their namespaced command ID:
 
 ```text
-<namespace>.command.<command>
+<namespace>:command.<command>
 ```
 
 Some command families publish more specific permissions for individual operations. The root permission grants those operations unless a more specific rule denies one. Console and RCON bypass player permission checks.
