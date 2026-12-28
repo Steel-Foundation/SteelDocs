@@ -1,8 +1,6 @@
 ---
 title: Overview Configuration
 description: Gives an overview about server configuration.
-sidebar:
-  order: 0
 ---
 
 ## Server Configuration in SteelMC

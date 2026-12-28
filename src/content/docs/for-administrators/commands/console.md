@@ -1,8 +1,6 @@
 ---
 title: Server Console
 description: Keyboard shortcuts, command history, reverse search, completion, and shutdown behavior of the SteelMC server console.
-sidebar:
-  order: 3
 ---
 
 When you run SteelMC in a terminal, the console doubles as a command line. Log output scrolls above an input line where you can type commands, which run as the console sender. Console commands bypass player permission checks.

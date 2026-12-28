@@ -1,8 +1,6 @@
 ---
 title: Permission Configuration
 description: Configure command permissions, groups, collections, player overrides, and permission metadata in SteelMC.
-sidebar:
-  order: 4
 ---
 
 SteelMC permissions are configured through `config/permission/groups.toml` and `config/permission/collections.toml`, and can also be edited at runtime with `/perms`.
@@ -224,6 +222,31 @@ Each `allow` and `deny` entry is either a permission expression or a `#namespace
 
 Group names must be valid permission segments: lowercase letters, digits, `_`, and `-`.
 
+## Conflict Resolution
+
+When multiple rules match, Steel chooses the winning rule in this order:
+
+1. More specific permission key wins.
+2. More specific context wins.
+3. Direct player overrides beat group rules when specificity ties.
+4. Higher group priority wins when group rules tie.
+5. Deny wins when everything else ties.
+
+A permission that no matching rule sets is denied.
+
+This means a specific deny can override a broad allow:
+
+```toml
+[groups.staff]
+priority = 10
+inherits = []
+allow = ["minecraft:command.*"]
+deny = ["minecraft:command.stop"]
+metadata = []
+```
+
+The player can use most Minecraft commands, but not `/stop`.
+
 ### Group Inheritance
 
 Groups can inherit the permissions and metadata of other groups:
@@ -275,7 +298,7 @@ Built-in context keys:
 
 Custom contexts can be provided by plugins or server subsystems. Unqualified keys such as `region=spawn` are valid, but namespaced keys such as `myplugin:region=spawn` are preferred for plugin-owned contexts.
 
-Multiple selectors are combined with AND:
+Multiple selectors are combined with `,`:
 
 ```text
 myplugin:region.build{world=lobby:spawn,myplugin:region=market}
@@ -319,31 +342,6 @@ Metadata resolution considers only entries with the requested exact metadata key
 4. The last entry in the effective metadata set when everything else ties.
 
 Unlike permissions, metadata has no allow/deny state and metadata keys do not use wildcard matching. Setting a value replaces only the entry with the same metadata key and exact context; unsetting it likewise removes only that exact entry. A global value and a contextual value for the same key can coexist.
-
-## Conflict Resolution
-
-When multiple rules match, Steel chooses the winning rule in this order:
-
-1. More specific permission key wins.
-2. More specific context wins.
-3. Direct player overrides beat group rules when specificity ties.
-4. Higher group priority wins when group rules tie.
-5. Deny wins when everything else ties.
-
-A permission that no matching rule sets is denied.
-
-This means a specific deny can override a broad allow:
-
-```toml
-[groups.staff]
-priority = 10
-inherits = []
-allow = ["minecraft:command.*"]
-deny = ["minecraft:command.stop"]
-metadata = []
-```
-
-The player can use most Minecraft commands, but not `/stop`.
 
 ## Complete Example
 

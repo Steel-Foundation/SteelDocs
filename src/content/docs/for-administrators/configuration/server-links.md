@@ -3,16 +3,15 @@ title: How to add server links
 description: Basic undertanding about server links and how to configure them.
 ---
 
-At first what are server links, these give you the option to add in the pause screen of the user links which he can
-click. For example the own marketplace, website of the server, etc.
+At first, what are server links? Server links give you the ability to add onto the pause screen of the user links which he can later
+click. For example the servers marketplace, website, etc.
 
-There are two things which can be used that are build in options, what will be quick and but not much configuration
-options available. The other option are TextComponents there you can create and style like you want.
+There are two options, first ones are built-in, they are quick to setup but not many configuration
+options are available. The other option is TextComponents, where you can create and style how you want.
 
-## Enable server links
+## Enabling server links
 
-At first server links needed to be activated this will be done then you add to your `config/config.toml` this text:
-
+Server links are enabled by default, but you can activate and deactivate them by tweaking this option in the `config/config.toml`:
 ```toml
 # /config/config.toml
 
@@ -21,11 +20,9 @@ At first server links needed to be activated this will be done then you add to y
 enable = true
 ```
 
-This is added below the server configuration. Also to deactivate temporarily you can set enable to false.
+## Built-in server links
 
-## Build-in server links
-
-You have 10 build in types for server links these are:
+You have 10 built-in types for server links:
 
 - `bug_report`
 - `community_guidelines`
@@ -38,17 +35,17 @@ You have 10 build in types for server links these are:
 - `news`
 - `announcements`
 
-The only special case is `bug_report` this will be also displayed then the server breaks or throws an exception or send
+The special case is `bug_report` which will be displayed when the server breaks, throws an exception or sends
 malformed data to the client.
 
-This can be used like this:
+It can be used like this:
 ```toml
 [[server.server_links.links]]
 label = "bug_report"
 url = "https://github.com/4lve/SteelMC/issues"
 ```
 
-and a full example:
+full example:
 ```toml
 # /config/config.toml
 
@@ -63,15 +60,13 @@ url = "https://github.com/4lve/SteelMC/issues"
 ```
 
 ## Custom server links
-These are TextComponent So you have a lot more functionality included here for the design with custom text and color.
-This will look like this:
+These utilize TextComponent, so you have a lot more functionality for the design: custom text, color, etc.
 ```toml
 [[server.server_links.links]]
 label = { text = "Visit the SteelMC Discord", color = "blue", bold = true }
 url = "https://discord.gg/suSXXNdVSf"
 ```
-### Additional resources
-In the web you can find many more tutorials about TextComponent and how to use them correctly
+On the web you can find many more tutorials about TextComponent and how to use it.
 
 <details>
 <summary>Full example config</summary>
@@ -88,6 +83,8 @@ max_players = 20
 view_distance = 10
 # Maximum simulation distance in chunks
 simulation_distance = 10
+# Maximum chained neighbor-update tasks
+max_chained_neighbor_updates = 1000000
 # Whether to use Mojang's authentication service
 online_mode = true
 # Whether to enable encryption for client-server communication

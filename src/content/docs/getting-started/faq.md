@@ -14,12 +14,13 @@ You can find the full guide [here.](../installation)
 
 ## Is there an Egg?
 
-Yes, we provide an egg configuration file, you can find more information in our [installation guide.](../installation)
+Yes, we provide an egg configuration file, you can find more information in our [installation guide.](../installation/#egg)
 
 ## Where is the jar (\*.jar) file?
 
 Steel is not written in Java, so it doesn't have a jar (\*.jar).\
-Don't worry, you can still find Windows, Linux, and Mac executables on our [downloads page](../../download) or [GitHub releases.](https://github.com/Steel-Foundation/SteelMC/releases)
+Although we don't distribute it right now, it is possible to wrap steel into a .jar if your server requires it. For further help join our [discord](/discord).\
+Nonetheless you can still find Windows, Linux, Mac, and Android executables on our [downloads page](../../download) or [GitHub releases.](https://github.com/Steel-Foundation/SteelMC/releases)
 
 ## Will Steel have vanilla parity?
 

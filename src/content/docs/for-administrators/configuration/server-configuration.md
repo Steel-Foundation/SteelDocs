@@ -1,8 +1,6 @@
 ---
 title: Server Configuration
 description: Complete reference of all server configuration options in SteelMC
-sidebar:
-  order: 2
 ---
 
 SteelMC is configured through a TOML configuration file located at `config/config.toml`. This page documents all server options.
@@ -11,17 +9,22 @@ World settings are documented in [World Configuration](../world-configuration).
 
 ## Basic Settings
 
-| Option                                | Type   | Default            | Description                                                                     |
-| ------------------------------------- | ------ | ------------------ | ------------------------------------------------------------------------------- |
-| `server.server_port`                  | u16    | `25565`            | The port the server listens on                                                  |
-| `server.max_players`                  | u32    | `20`               | Maximum players allowed simultaneously                                          |
-| `server.allow_extended_view_distance` | bool   | `false`            | Allow `view_distance` above vanilla's 32-chunk cap, up to Steel's 127-chunk cap |
-| `server.view_distance`                | u8     | `10`               | Maximum view distance in chunks. Normally 1-32, or 1-127 with extended opt-in   |
-| `server.simulation_distance`          | u8     | `10`               | Maximum simulation distance in chunks. Must be less than or equal to view range |
-| `server.motd`                         | String | `"A Steel Server"` | Message displayed in the server list                                            |
+| Option                                | Type   | Default            | Description                                                                                |
+| ------------------------------------- | ------ | ------------------ | ------------------------------------------------------------------------------------------ |
+| `server.server_port`                  | u16    | `25565`            | The port the server listens on                                                             |
+| `server.max_players`                  | u32    | `20`               | Maximum players allowed simultaneously                                                     |
+| `server.allow_extended_view_distance` | bool   | `false`            | Allow `view_distance` above vanilla's 32-chunk cap, up to Steel's 127-chunk cap            |
+| `server.view_distance`                | u8     | `10`               | Maximum view distance in chunks. Normally 1-32, or 1-127 with extended opt-in              |
+| `server.simulation_distance`          | u8     | `10`               | Maximum simulation distance in chunks. Must be less than or equal to view range            |
+| `server.max_chained_neighbor_updates` | i32    | `1000000`          | Maximum queued neighbor-update tasks in one chained run. Negative values disable the limit.|
+| `server.motd`                         | String | `"A Steel Server"` | Message displayed in the server list                                                       |
 
 :::note
 If you go beyond 32 chunks of view distance, vanilla clients still need a client-side mod that allows larger render distances.
+:::
+
+:::caution
+Vanilla's minimum simulation distance is 4. Steel allows simulation distance of 0-3, but it freezes mobs and other activity outside the chunks the player is in. Which can result in incorrect or alternate behavior!
 :::
 
 ## Threads Settings
@@ -30,9 +33,11 @@ Optional worker counts for server thread pools. 0 or omitted uses each pool's au
 
 | Option                            | Type  | Default | Description                                                                                             |
 | --------------------------------- | ----- | ------- | ------------------------------------------------------------------------------------------------------- |
-| `server.threads.main_runtime`     | usize | 0       | Worker threads for the primary Tokio runtime. 0 or omitted for default/auto.                            |
-| `server.threads.chunk_runtime`    | usize | 0       | Worker threads for the chunk Tokio runtime.                                                             |
-| `server.threads.chunk_generation` | usize | 0       | Worker threads for the Rayon chunk generation pool.                                                     |
+| `server.threads.main_runtime`     | usize | `0`     | Worker threads for the primary Tokio runtime. 0 or omitted for default/auto.                            |
+| `server.threads.chunk_runtime`    | usize | `0`     | Worker threads for the chunk Tokio runtime.                                                             |
+| `server.threads.packet_workers`   | usize | `0`     | Persistent workers for inter-tick gameplay packet processing.                                           |
+| `server.threads.chunk_generation` | usize | `0`     | Worker threads for the Rayon chunk generation pool.                                                     |
+| `server.threads.chunk_encoding`   | usize | `0`     | Worker threads for the Rayon chunk encoding pool.                                                       |
 
 These settings are only useful when you want to balance CPU use manually, for example to leave capacity for other processes on the same machine.
 
@@ -46,7 +51,7 @@ These settings are only useful when you want to balance CPU use manually, for ex
 | `server.services_server`     | String | omitted | Optional public-key endpoint for secure chat validation. Omit to use Mojang        |
 | `server.encryption`          | bool   | `true`  | Enable encryption for client-server communication                                  |
 | `server.allow_flight`        | bool   | `false` | Allow unauthorized client flight in vanilla movement checks                        |
-| `server.enforce_secure_chat` | bool   | `false` | Enforce secure chat. Requires `online_mode = true` and `encryption = true`          |
+| `server.enforce_secure_chat` | bool   | `false` | Enforce secure chat. Requires `online_mode = true` and `encryption = true`         |
 
 :::caution
 Disabling `online_mode` allows unauthenticated clients to connect. Only disable it for private networks or development.
@@ -56,11 +61,24 @@ Disabling `online_mode` allows unauthenticated clients to connect. Only disable 
 For debugging and bots it's recommended to disable encryption (only for testing!)
 :::
 
+## Proxy Settings
+
+| Option                                    | Type  | Default | Description                                                                                      |
+| ----------------------------------------- | ----- | ------- | ------------------------------------------------------------------------------------------------ |
+| `server.proxy.player_info_forwarding_mode`| String| `"none"`| Forwarding mode: "none", "modern" (Velocity), "bungeeguard" or "legacy"                          |
+| `server.proxy.forwarding_secret_file`     | String| ommited | Forwarding secret for "modern" or "bungeeguard" as a file. Example: `"config/forwarding.secret"` |
+| `server.proxy.forwarding_secret`          | String| ommited | Forwarding secret for "modern" or "bungeeguard" as a string                                      |
+| `server.proxy.online_mode`                | bool  | `true`  | Whether the proxy runs in online mode                                                            |
+
+:::caution
+Use either forwarding_secret_file or forwarding_secret, not both at the same time.
+:::
+
 ## Chat Settings
 
-| Option                                  | Type | Default | Description                                                                  |
-| --------------------------------------- | ---- | ------- | ---------------------------------------------------------------------------- |
-| `server.chat_spam_threshold_seconds`    | i32  | `10`    | Vanilla chat spam threshold window in seconds. Values <= 0 disable throttling |
+| Option                                  | Type | Default | Description                                                                      |
+| --------------------------------------- | ---- | ------- | -------------------------------------------------------------------------------- |
+| `server.chat_spam_threshold_seconds`    | i32  | `10`    | Vanilla chat spam threshold window in seconds. Values <= 0 disable throttling    |
 | `server.command_spam_threshold_seconds` | i32  | `10`    | Vanilla command spam threshold window in seconds. Values <= 0 disable throttling |
 
 ## Favicon Settings
@@ -88,7 +106,6 @@ Server links are displayed in the multiplayer menu.
 | Option                       | Type  | Default | Description                 |
 | ---------------------------- | ----- | ------- | --------------------------- |
 | `server.server_links.enable` | bool  | `true`  | Enable server links feature |
-| `server.server_links.links`  | Array | 4 links | List of links to display    |
 
 See [Server Links Guide](../server-links) for detailed configuration.
 
@@ -116,6 +133,7 @@ max_players = 50
 allow_extended_view_distance = false
 view_distance = 12
 simulation_distance = 10
+max_chained_neighbor_updates = 1000000
 online_mode = true
 # auth_server = "https://sessionserver.mojang.com/session/minecraft/hasJoined"
 # profile_server = "https://api.minecraftservices.com/minecraft/profile/lookup/name"
@@ -132,7 +150,15 @@ command_spam_threshold_seconds = 10
 [server.threads]
 main_runtime = 0
 chunk_runtime = 0
+packet_workers = 0
 chunk_generation = 0
+chunk_encoding = 0
+
+[server.proxy]
+player_info_forwarding_mode = "none"
+# forwarding_secret_file = "config/forwarding.secret"
+# forwarding_secret = ""
+online_mode = true
 
 [server.compression]
 threshold = 256
@@ -162,7 +188,7 @@ The server validates configuration on startup:
 
 - unknown fields are rejected
 - `server.view_distance` must be between 1 and 32, or between 1 and 127 when `server.allow_extended_view_distance` is true
-- `server.simulation_distance` must be less than or equal to `server.view_distance`
+- `server.simulation_distance` must be less than or equal to `server.view_distance` and greater or equal to 0
 - `server.auth_server`, when set, must be an absolute `http` or `https` URL
 - `server.profile_server`, when set, must be an absolute `http` or `https` URL
 - `server.services_server`, when set, must be an absolute `http` or `https` URL

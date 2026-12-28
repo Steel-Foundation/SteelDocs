@@ -21,9 +21,11 @@ These flags control the main server executable.
 | `stand-alone`         | No      | Embeds the default favicon and writes it when the configured favicon file is missing.                                                   |
 | `deadlock_detection`  | No      | Enables `parking_lot` deadlock detection for debugging.                                                                                 |
 | `dhat-heap`           | No      | Enables the DHAT heap profiler for memory analysis. This replaces MiMalloc as the global allocator when both are enabled.               |
-| `spawn_chunk_display` | No      | Shows a colored terminal grid while startup spawn chunks are generated.                                                                 |
 | `slow_chunk_gen`      | No      | Slows chunk generation during spawn preparation and forwards `steel-core/slow_chunk_gen`; useful for observing the spawn chunk display. |
 | `jaeger`              | No      | Enables OpenTelemetry tracing export through OTLP for Jaeger-compatible tracing setups.                                                 |
+| `tls-native`          | No      | Forces reqwest to use tls-native instead of rustls(Obligatory on Android).                                                              |
+
+**Deadlock Detection** is particularly useful during development if you're experiencing hangs or suspect lock-related issues. When enabled, parking_lot will detect potential deadlocks and panic with diagnostic information.
 
 ### Usage Examples
 
@@ -82,7 +84,7 @@ You can enable multiple features in one build:
 
 ```bash
 # Build with several server debugging features
-cargo build -p steel --features "deadlock_detection spawn_chunk_display slow_chunk_gen"
+cargo build -p steel --features "deadlock_detection slow_chunk_gen"
 
 # Build for a standalone-style server distribution
 cargo build -p steel --release --features stand-alone
@@ -98,7 +100,7 @@ Feature flags are package-scoped. When enabling features outside the `steel` pac
 For production servers, it is preferred to:
 
 - Keep `mimalloc` enabled unless you are profiling with `dhat-heap`.
-- Keep `deadlock_detection`, `dhat-heap`, `spawn_chunk_display`, and `slow_chunk_gen` disabled.
+- Keep `deadlock_detection`, `dhat-heap`, `tls-native`, and `slow_chunk_gen` disabled.
 - Enable `stand-alone` only when you want the server binary to provide the default favicon file.
 - Enable `jaeger` only when you have an OTLP tracing collector configured.
 - Use `fmt` and `minecraft-src` for development and generated-code validation, not normal production builds.

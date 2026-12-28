@@ -21,19 +21,20 @@ You should choose the installation method that works best for where Steel will r
 
 - If you already use Kubernetes, Docker Swarm, or a standard Docker host, the Docker container is the recommended option.
 
-- If your target platform is Pelican, Pterodactyl, or another egg-based panel, use the provided Steel egg in JSON or YAML format.
+- If your target platform is Pelican, Pterodactyl, or another egg-based panel, use the provided Steel egg in JSON format.
 
 - If you want native processor speeds, or if your platform or architecture is not currently supported, build Steel from source for your target system.
 
->[!NOTE]
->Your router must have port forwarding configured on the right ports for people to be able to access your server when they are not connected to your LAN, or you must use a service such as Tailscale if your ISP does not support port forwarding.
+:::note[NOTE]
+Your router must have port forwarding configured on the right ports for people to be able to access your server when they are not connected to your LAN, or you must use a service such as Tailscale if your ISP does not support port forwarding.
+:::
 
 | Method                          | Linux x64 | Linux arm64 | Linux armv7 | Linux armv6 | Windows x64 | Windows arm | Mac arm | Mac x64 | Android arm64  |  Android x64 |
-| ------------------------------- | :-------: | :---------: | :---------: | :---------: | :---------: | :---------: | :-----: | :-----: |:---:|:---:|
-| [Binary](#pre-built-binaries)   |    ✅     |     ❌      |     ❌      |     ❌      |     ✅      |     ❌      |   ✅    |   ❌    |✅ |✅|
-| [Docker](#docker)               |    ✅     |     ✅      |     ❌      |     ❌      |     ✅      |     ✅      |   ✅    |   ✅    |❌️|  ❌️ |
-| [Egg](#egg)                     |    ✅     |     ❌      |     ❌      |     ❌      |     ❌      |     ❌      |   ❌    |   ❌    | ❌️  |  ❌️ |
-| [Self-built](#self-compilation) |    ✅     |     ✅      |     ⚠️      |     ⚠️      |     ✅      |     ✅      |   ✅    |   ✅    | ✅  |  ✅ |
+| ------------------------------- | :-------: | :---------: | :---------: | :---------: | :---------: | :---------: | :-----: | :-----: | :------------: | :----------: |
+| [Binary](#pre-built-binaries)   |    ✅     |     ❌      |     ❌      |     ❌      |     ✅      |     ❌      |   ✅    |   ❌    |       ✅       |      ✅      |
+| [Docker](#docker)               |    ✅     |     ✅      |     ❌      |     ❌      |     ✅      |     ✅      |   ✅    |   ✅    |       ❌️       |      ❌️      |
+| [Egg](#egg)                     |    ✅     |     ❌      |     ❌      |     ❌      |     ❌      |     ❌      |   ❌    |   ❌    |       ❌️       |      ❌️      |
+| [Self-built](#self-compilation) |    ✅     |     ✅      |     ⚠️      |     ⚠️      |     ✅      |     ✅      |   ✅    |   ✅    |       ⚠️       |      ⚠️      |
 
 ✅: Supported. ❌: Not currently supported. ⚠️: Needs small adjustments.
 
@@ -46,21 +47,24 @@ Pre-built binaries are available on our [downloads page](../../download) for the
 - Linux (x86_64)
 - Windows (x86_64)
 - MacOS (arm64)
+- Android (arm64, x86_64)
 
 Alternatively, our [GitHub releases](https://github.com/Steel-Foundation/SteelMC/releases) page has the exact same binaries available for download.
 
-Once downloaded, the server can be run by opening your preferred terminal (e.g. Powershell, Kitty, etc.) in the directory that holds the downloaded binary and running the following command:
+Once downloaded, the server can be run by opening your preferred terminal (e.g. Powershell, Kitty, Termux, etc.) in the directory that holds the downloaded binary and running the following command:
 
 ```bash
 # Windows
 ./steel.exe
 
-# MacOS / Linux
+# MacOS / Linux / Android(termux)
+chmod +x ./steel
 ./steel
 ```
 
-> [!WARNING]
-> For MacOS users, it is necessary to enable Development Mode on the system to be able to execute Steel, since it is not officially signed.
+:::caution[WARNING]
+For MacOS users, it is necessary to enable Development Mode on the system to be able to execute Steel, since it is not officially signed.
+:::
 
 This can be achieved through running the following command in your terminal and entering your administrator password:
 
@@ -83,34 +87,37 @@ Run the Steel container with the server port exposed and local folders mounted f
 docker run -d -it -p 25565:25565 -v ./config:/config -v ./saves:/saves -v ./logs:/logs --name steel-mc ghcr.io/steel-foundation/steelmc:<version>
 ```
 
-> [!TIP]
-> To access the console of steel in the docker container the command is:
->```bash
->docker attach <steel-mc|container name>
->```
+:::tip[TIP]
+ To access the console of steel in the docker container the command is:
+```bash
+docker attach <steel-mc|container name>
+```
+:::
 
-> [!NOTE]
->The docker pull for nightly is: `docker pull ghcr.io/steel-foundation/steelmc:nightly`
+:::note[NOTE]
+The docker pull for nightly is: `docker pull ghcr.io/steel-foundation/steelmc:nightly`
+:::
 
->[!TIP]
->The same setup can be written as a Docker Compose service (Recommended):
->```yaml
-># docker-compose.yml
->services:
->  steel:
->    image: ghcr.io/steel-foundation/steelmc:<version>
->    stdin_open: true
->    tty: true
->    container_name: steel-mc
->    ports:
->      - 25565:25565
->   volumes:
->     - ./config:/config
->     - ./saves:/saves
->     - ./logs:/logs
->```
->Docker Compose is another way to write the `docker run` command in a file.\
->You can find the full Docker Compose reference [here.](https://docs.docker.com/reference/compose-file/)
+:::tip[TIP]
+The same setup can be written as a Docker Compose service (Recommended):
+```yaml
+# docker-compose.yml
+services:
+  steel:
+    image: ghcr.io/steel-foundation/steelmc:<version>
+    stdin_open: true
+    tty: true
+    container_name: steel-mc
+    ports:
+      - 25565:25565
+   volumes:
+     - ./config:/config
+     - ./saves:/saves
+     - ./logs:/logs
+```
+Docker Compose is another way to write the `docker run` command in a file.\
+You can find the full Docker Compose reference [here.](https://docs.docker.com/reference/compose-file/)
+:::
 
 ### How to change ports and folders
 
@@ -124,6 +131,7 @@ For those who don't know how to configure docker, here's a small cheat sheet of 
 For Pterodactyl, Steel provides an egg that can be imported directly from the panel's egg store in the future.
 
 For other egg-based platforms, use the JSON egg file from the link, or download the matching egg from one of the supported stores when available.
+Download JSON egg [here.](https://steelmc.dev/data/egg-steel.json)
 
 ### Environement variables
 
@@ -133,8 +141,6 @@ For other egg-based platforms, use the JSON egg file from the link, or download 
 | GITHUB_USER | <empty> | Allows for downloading the egg through GitHub to bypass the rate limit, if you would like to do this enter your GitHub username here. |
 | GITHUB_OAUTH_TOKEN | <empty> | The authorization token for the GitHub username to log in.|
 
-
-Download JSON egg [here.](https://steelmc.dev/data/egg-steel.json)
 
 ## Self Compilation
 
@@ -166,13 +172,22 @@ cd SteelMC
 cargo build-native --release
 ```
 
->[!note]
->**The binary will be at `./target/release/steel`**
->
+:::note[NOTE]
+**The binary will be at `./target/release/steel`**
+:::
 
->[!caution]
->If you want to build for armv6 and armv7, you also need to clone simdnbt change in the Cargo.toml to use your local version and remove the restriction of 64bit from simdnbt.
->For more help we can support you on our [discord.](/discord)
+:::caution[CAUTION]
+If you want to build for armv6 and armv7, you also need to clone simdnbt change in the Cargo.toml to use your local version and remove the restriction of 64bit from simdnbt.
+
+When building for Android it is recommended to use another device to build using [cross](https://github.com/cross-rs/cross), you also must specify the tls-native flag for the binary to work. The build command for an android-arm64 target would look something like this:
+```bash
+cross build --release --target aarch64-linux-android --features tls-native`
+```
+Other supported [targets](https://github.com/cross-rs/cross#supported-targets).
+
+For more help we can support you on our [discord.](/discord)
+:::
+
 
 #### Build Commands
 
@@ -186,45 +201,26 @@ cargo build-native --release
 | `cargo test`                   | Run the test suite                                                                      |
 | `cargo clippy`                 | Run the linter                                                                          |
 
->[!caution]
->Native builds can't be executed on other machines, only in the same one where they were compiled or one that shares the same cpu chipset.
+:::caution[CAUTION]
+Native builds can't be executed on other machines, only in the same one where they were compiled or one that shares the same cpu chipset.
+:::
 
 #### Build Features
 
-Steel supports optional build features that can be enabled with `--features`:
-
-```bash
-# Enable deadlock detection (debug only)
-cargo build-native --features deadlock_detection
-
-# Enable heap profiling with dhat
-cargo build-native --features dhat-heap
-
-# Disable the default mimalloc allocator
-cargo build-native --no-default-features
-```
-
-**Available features:**
-
-| Feature              | Description                                                     |
-| -------------------- | --------------------------------------------------------------- |
-| `mimalloc`           | Use mimalloc allocator (enabled by default)                     |
-| `deadlock_detection` | Enable parking_lot deadlock detection for debugging lock issues |
-| `dhat-heap`          | Enable heap profiling with dhat                                 |
-
-**Deadlock Detection** is particularly useful during development if you're experiencing hangs or suspect lock-related issues. When enabled, parking_lot will detect potential deadlocks and panic with diagnostic information.
+Steel supports optional compile-time features flags to customize your build, such as deadlock detection, heap profiling and etc. More about feature flags [here.](../../reference/feature-flags)
 
 ### Running the Server
-To run the server, navigate to the directory where the source was cloned and run one of these three commands:
+After building the binary from source you can run it using:
 ```bash
-# Run directly with cargo (debug mode)
-cargo run-native
-
-# Run with release optimizations
-cargo run-native --release
-
-# Or run the built binary directly
 ./target/release/steel
+```
+Or you can run steel using cargo directly:
+```bash
+# Run with release optimizations
+cargo run --release
+
+# Run with native and release optimizations
+cargo run-native --release
 ```
 
 ## Next Steps

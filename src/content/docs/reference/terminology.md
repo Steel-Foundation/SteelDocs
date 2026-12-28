@@ -11,15 +11,13 @@ Steel uses a few terms differently from vanilla Minecraft and from Mojang's inte
 
 | Term                                | Meaning                                                                 |
 | ----------------------------------- | ----------------------------------------------------------------------- |
-| [Block State](#block-state)         | A block type with a particular set of property values                   |
 | [Identifier](#identifier)           | A unique `namespace:path` name used for Minecraft and Steel values      |
 | [Domain](#domain)                   | A collection of related worlds with shared player data and defaults     |
 | [World](#world)                     | A playable map inside a domain                                          |
-| [Dimension](#dimension)             | An in-game realm such as the Overworld, Nether or End                    |
-| [Dimension Type](#dimension-type)   | A reusable definition of dimension-specific properties                 |
+| [Dimension](#dimension)             | An in-game realm such as the Overworld, Nether or End                   |
+| [Dimension Type](#dimension-type)   | A reusable definition of dimension-specific properties                  |
 | [World Generator](#world-generator) | The system that creates terrain and chooses or accepts a dimension type |
 | [Portal Target](#portal-target)     | The same-domain world a portal sends entities to                        |
-| [Storage Backend](#storage-backend) | The system used to store world or player data                           |
 
 ## Identifier
 
