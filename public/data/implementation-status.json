@@ -4,7 +4,7 @@
     "steel_version": "0.17.4+mc26.3",
     "steel_commit": "6b99fab9afd78a8ad1764cf99dea8779fd9aa678",
     "steel_committed_at": "2026-12-28T18:39:40+01:00",
-    "latest_release": "v0.17.3+mc26.3"
+    "latest_release": "v0.17.4+mc26.3"
   },
   "blocks": {
     "GrassBlock": {
@@ -2192,10 +2192,10 @@
       "entries": [
         "brewing_stand"
       ],
-      "released": [],
-      "new_in_nightly": [
+      "released": [
         "brewing_stand"
-      ]
+      ],
+      "new_in_nightly": []
     },
     "CauldronBlock": {
       "implemented": true,
@@ -4465,10 +4465,10 @@
       "entries": [
         "decorated_pot"
       ],
-      "released": [],
-      "new_in_nightly": [
+      "released": [
         "decorated_pot"
-      ]
+      ],
+      "new_in_nightly": []
     },
     "CrafterBlock": {
       "implemented": false,
@@ -7773,10 +7773,10 @@
       "entries": [
         "crossbow"
       ],
-      "released": [],
-      "new_in_nightly": [
+      "released": [
         "crossbow"
-      ]
+      ],
+      "new_in_nightly": []
     },
     "InstrumentItem": {
       "implemented": false,
@@ -8210,10 +8210,10 @@
       "entries": [
         "enderman"
       ],
-      "released": [],
-      "new_in_nightly": [
+      "released": [
         "enderman"
-      ]
+      ],
+      "new_in_nightly": []
     },
     "Endermite": {
       "implemented": true,
@@ -9614,10 +9614,10 @@
       "entries": [
         "/particle"
       ],
-      "released": [],
-      "new_in_nightly": [
+      "released": [
         "/particle"
-      ]
+      ],
+      "new_in_nightly": []
     },
     "/place": {
       "implemented": false,
@@ -9798,10 +9798,10 @@
       "entries": [
         "/spectate"
       ],
-      "released": [],
-      "new_in_nightly": [
+      "released": [
         "/spectate"
-      ]
+      ],
+      "new_in_nightly": []
     },
     "/spreadplayers": {
       "implemented": false,
