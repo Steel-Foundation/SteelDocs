@@ -2,9 +2,9 @@
   "meta": {
     "source": "nightly",
     "steel_version": "0.18.0+mc26.4.1",
-    "steel_commit": "8ef2f466b1290134413b125ab3073cd9c438a9d8",
-    "steel_committed_at": "2027-01-02T14:08:23+01:00",
-    "latest_release": "v0.17.4+mc26.3"
+    "steel_commit": "4126b31cb0fb5cb878a5e1ee385bc96d26a03ab1",
+    "steel_committed_at": "2027-01-02T14:31:43+01:00",
+    "latest_release": "v0.18.0+mc26.4.1"
   },
   "blocks": {
     "GrassBlock": {
@@ -3028,10 +3028,10 @@
       "entries": [
         "brittle_ice"
       ],
-      "released": [],
-      "new_in_nightly": [
+      "released": [
         "brittle_ice"
-      ]
+      ],
+      "new_in_nightly": []
     },
     "MagmaBlock": {
       "implemented": true,
@@ -3925,10 +3925,10 @@
       "entries": [
         "ice_crystal"
       ],
-      "released": [],
-      "new_in_nightly": [
+      "released": [
         "ice_crystal"
-      ]
+      ],
+      "new_in_nightly": []
     },
     "BuddingAmethystBlock": {
       "implemented": true,
@@ -4324,10 +4324,10 @@
       "entries": [
         "icicle"
       ],
-      "released": [],
-      "new_in_nightly": [
+      "released": [
         "icicle"
-      ]
+      ],
+      "new_in_nightly": []
     },
     "PointedDripstoneBlock": {
       "implemented": true,
@@ -6920,11 +6920,11 @@
         "lily_pad",
         "frogspawn"
       ],
-      "released": [],
-      "new_in_nightly": [
+      "released": [
         "lily_pad",
         "frogspawn"
-      ]
+      ],
+      "new_in_nightly": []
     },
     "GameMasterBlockItem": {
       "implemented": false,
@@ -7141,10 +7141,10 @@
       "entries": [
         "ice_ball"
       ],
-      "released": [],
-      "new_in_nightly": [
+      "released": [
         "ice_ball"
-      ]
+      ],
+      "new_in_nightly": []
     },
     "MobBucketItem": {
       "implemented": false,
@@ -8617,10 +8617,10 @@
       "entries": [
         "ice_ball"
       ],
-      "released": [],
-      "new_in_nightly": [
+      "released": [
         "ice_ball"
-      ]
+      ],
+      "new_in_nightly": []
     },
     "Illusioner": {
       "implemented": false,
