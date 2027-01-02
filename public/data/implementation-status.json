@@ -1,9 +1,9 @@
 {
   "meta": {
     "source": "nightly",
-    "steel_version": "0.17.4+mc26.3",
-    "steel_commit": "5344740b06d1796c6dc7843a91531ace9fa2ad96",
-    "steel_committed_at": "2026-12-31T22:45:04+01:00",
+    "steel_version": "0.18.0+mc26.4.1",
+    "steel_commit": "8ef2f466b1290134413b125ab3073cd9c438a9d8",
+    "steel_committed_at": "2027-01-02T14:08:23+01:00",
     "latest_release": "v0.17.4+mc26.3"
   },
   "blocks": {
@@ -91,6 +91,7 @@
         "stripped_crimson_stem",
         "crimson_hyphae",
         "stripped_crimson_hyphae",
+        "calcite_pillar",
         "deepslate",
         "ochre_froglight",
         "verdant_froglight",
@@ -153,6 +154,7 @@
         "stripped_crimson_stem",
         "crimson_hyphae",
         "stripped_crimson_hyphae",
+        "calcite_pillar",
         "deepslate",
         "ochre_froglight",
         "verdant_froglight",
@@ -634,6 +636,7 @@
         "black_wool_stairs",
         "oak_stairs",
         "cobblestone_stairs",
+        "snow_brick_stairs",
         "brick_stairs",
         "stone_brick_stairs",
         "mud_brick_stairs",
@@ -655,6 +658,7 @@
         "prismarine_stairs",
         "prismarine_brick_stairs",
         "dark_prismarine_stairs",
+        "packed_ice_brick_stairs",
         "red_sandstone_stairs",
         "purpur_stairs",
         "white_concrete_stairs",
@@ -701,6 +705,9 @@
         "cinnabar_stairs",
         "polished_cinnabar_stairs",
         "cinnabar_brick_stairs",
+        "calcite_stairs",
+        "polished_calcite_stairs",
+        "polished_calcite_brick_stairs",
         "waxed_cut_copper_stairs",
         "waxed_exposed_cut_copper_stairs",
         "waxed_weathered_cut_copper_stairs",
@@ -729,6 +736,7 @@
         "black_wool_stairs",
         "oak_stairs",
         "cobblestone_stairs",
+        "snow_brick_stairs",
         "brick_stairs",
         "stone_brick_stairs",
         "mud_brick_stairs",
@@ -750,6 +758,7 @@
         "prismarine_stairs",
         "prismarine_brick_stairs",
         "dark_prismarine_stairs",
+        "packed_ice_brick_stairs",
         "red_sandstone_stairs",
         "purpur_stairs",
         "white_concrete_stairs",
@@ -796,6 +805,9 @@
         "cinnabar_stairs",
         "polished_cinnabar_stairs",
         "cinnabar_brick_stairs",
+        "calcite_stairs",
+        "polished_calcite_stairs",
+        "polished_calcite_brick_stairs",
         "waxed_cut_copper_stairs",
         "waxed_exposed_cut_copper_stairs",
         "waxed_weathered_cut_copper_stairs",
@@ -827,10 +839,12 @@
         "green_wool_slab",
         "red_wool_slab",
         "black_wool_slab",
+        "snow_brick_slab",
         "resin_brick_slab",
         "prismarine_slab",
         "prismarine_brick_slab",
         "dark_prismarine_slab",
+        "packed_ice_brick_slab",
         "oak_slab",
         "spruce_slab",
         "birch_slab",
@@ -900,6 +914,9 @@
         "cinnabar_slab",
         "polished_cinnabar_slab",
         "cinnabar_brick_slab",
+        "calcite_slab",
+        "polished_calcite_slab",
+        "polished_calcite_brick_slab",
         "waxed_cut_copper_slab",
         "waxed_exposed_cut_copper_slab",
         "waxed_weathered_cut_copper_slab",
@@ -926,10 +943,12 @@
         "green_wool_slab",
         "red_wool_slab",
         "black_wool_slab",
+        "snow_brick_slab",
         "resin_brick_slab",
         "prismarine_slab",
         "prismarine_brick_slab",
         "dark_prismarine_slab",
+        "packed_ice_brick_slab",
         "oak_slab",
         "spruce_slab",
         "birch_slab",
@@ -999,6 +1018,9 @@
         "cinnabar_slab",
         "polished_cinnabar_slab",
         "cinnabar_brick_slab",
+        "calcite_slab",
+        "polished_calcite_slab",
+        "polished_calcite_brick_slab",
         "waxed_cut_copper_slab",
         "waxed_exposed_cut_copper_slab",
         "waxed_weathered_cut_copper_slab",
@@ -1622,6 +1644,89 @@
       ],
       "new_in_nightly": []
     },
+    "WallBlock": {
+      "implemented": true,
+      "todos": [],
+      "entries": [
+        "snow_brick_wall",
+        "resin_brick_wall",
+        "cobblestone_wall",
+        "mossy_cobblestone_wall",
+        "packed_ice_brick_wall",
+        "brick_wall",
+        "prismarine_wall",
+        "red_sandstone_wall",
+        "mossy_stone_brick_wall",
+        "granite_wall",
+        "stone_brick_wall",
+        "mud_brick_wall",
+        "nether_brick_wall",
+        "andesite_wall",
+        "red_nether_brick_wall",
+        "sandstone_wall",
+        "end_stone_brick_wall",
+        "diorite_wall",
+        "blackstone_wall",
+        "polished_blackstone_brick_wall",
+        "polished_blackstone_wall",
+        "tuff_wall",
+        "polished_tuff_wall",
+        "tuff_brick_wall",
+        "sulfur_wall",
+        "polished_sulfur_wall",
+        "sulfur_brick_wall",
+        "cinnabar_wall",
+        "polished_cinnabar_wall",
+        "cinnabar_brick_wall",
+        "calcite_wall",
+        "polished_calcite_wall",
+        "polished_calcite_brick_wall",
+        "cobbled_deepslate_wall",
+        "polished_deepslate_wall",
+        "deepslate_tile_wall",
+        "deepslate_brick_wall"
+      ],
+      "released": [
+        "snow_brick_wall",
+        "resin_brick_wall",
+        "cobblestone_wall",
+        "mossy_cobblestone_wall",
+        "packed_ice_brick_wall",
+        "brick_wall",
+        "prismarine_wall",
+        "red_sandstone_wall",
+        "mossy_stone_brick_wall",
+        "granite_wall",
+        "stone_brick_wall",
+        "mud_brick_wall",
+        "nether_brick_wall",
+        "andesite_wall",
+        "red_nether_brick_wall",
+        "sandstone_wall",
+        "end_stone_brick_wall",
+        "diorite_wall",
+        "blackstone_wall",
+        "polished_blackstone_brick_wall",
+        "polished_blackstone_wall",
+        "tuff_wall",
+        "polished_tuff_wall",
+        "tuff_brick_wall",
+        "sulfur_wall",
+        "polished_sulfur_wall",
+        "sulfur_brick_wall",
+        "cinnabar_wall",
+        "polished_cinnabar_wall",
+        "cinnabar_brick_wall",
+        "calcite_wall",
+        "polished_calcite_wall",
+        "polished_calcite_brick_wall",
+        "cobbled_deepslate_wall",
+        "polished_deepslate_wall",
+        "deepslate_tile_wall",
+        "deepslate_brick_wall"
+      ],
+      "new_in_nightly": []
+    },
     "CactusBlock": {
       "implemented": true,
       "todos": [],
@@ -2086,79 +2191,6 @@
       ],
       "released": [
         "lily_pad"
-      ],
-      "new_in_nightly": []
-    },
-    "WallBlock": {
-      "implemented": true,
-      "todos": [],
-      "entries": [
-        "resin_brick_wall",
-        "cobblestone_wall",
-        "mossy_cobblestone_wall",
-        "brick_wall",
-        "prismarine_wall",
-        "red_sandstone_wall",
-        "mossy_stone_brick_wall",
-        "granite_wall",
-        "stone_brick_wall",
-        "mud_brick_wall",
-        "nether_brick_wall",
-        "andesite_wall",
-        "red_nether_brick_wall",
-        "sandstone_wall",
-        "end_stone_brick_wall",
-        "diorite_wall",
-        "blackstone_wall",
-        "polished_blackstone_brick_wall",
-        "polished_blackstone_wall",
-        "tuff_wall",
-        "polished_tuff_wall",
-        "tuff_brick_wall",
-        "sulfur_wall",
-        "polished_sulfur_wall",
-        "sulfur_brick_wall",
-        "cinnabar_wall",
-        "polished_cinnabar_wall",
-        "cinnabar_brick_wall",
-        "cobbled_deepslate_wall",
-        "polished_deepslate_wall",
-        "deepslate_tile_wall",
-        "deepslate_brick_wall"
-      ],
-      "released": [
-        "resin_brick_wall",
-        "cobblestone_wall",
-        "mossy_cobblestone_wall",
-        "brick_wall",
-        "prismarine_wall",
-        "red_sandstone_wall",
-        "mossy_stone_brick_wall",
-        "granite_wall",
-        "stone_brick_wall",
-        "mud_brick_wall",
-        "nether_brick_wall",
-        "andesite_wall",
-        "red_nether_brick_wall",
-        "sandstone_wall",
-        "end_stone_brick_wall",
-        "diorite_wall",
-        "blackstone_wall",
-        "polished_blackstone_brick_wall",
-        "polished_blackstone_wall",
-        "tuff_wall",
-        "polished_tuff_wall",
-        "tuff_brick_wall",
-        "sulfur_wall",
-        "polished_sulfur_wall",
-        "sulfur_brick_wall",
-        "cinnabar_wall",
-        "polished_cinnabar_wall",
-        "cinnabar_brick_wall",
-        "cobbled_deepslate_wall",
-        "polished_deepslate_wall",
-        "deepslate_tile_wall",
-        "deepslate_brick_wall"
       ],
       "new_in_nightly": []
     },
@@ -2987,6 +3019,19 @@
         "frosted_ice"
       ],
       "new_in_nightly": []
+    },
+    "BrittleIceBlock": {
+      "implemented": true,
+      "todos": [
+        "Prevent villager-summoned iron golems from spawning on brittle ice once villagers can"
+      ],
+      "entries": [
+        "brittle_ice"
+      ],
+      "released": [],
+      "new_in_nightly": [
+        "brittle_ice"
+      ]
     },
     "MagmaBlock": {
       "implemented": true,
@@ -3874,6 +3919,17 @@
       ],
       "new_in_nightly": []
     },
+    "IceCrystalBlock": {
+      "implemented": true,
+      "todos": [],
+      "entries": [
+        "ice_crystal"
+      ],
+      "released": [],
+      "new_in_nightly": [
+        "ice_crystal"
+      ]
+    },
     "BuddingAmethystBlock": {
       "implemented": true,
       "todos": [],
@@ -4262,6 +4318,17 @@
       ],
       "new_in_nightly": []
     },
+    "IcicleBlock": {
+      "implemented": true,
+      "todos": [],
+      "entries": [
+        "icicle"
+      ],
+      "released": [],
+      "new_in_nightly": [
+        "icicle"
+      ]
+    },
     "PointedDripstoneBlock": {
       "implemented": true,
       "todos": [],
@@ -4584,6 +4651,18 @@
         "cobbled_deepslate",
         "polished_deepslate",
         "calcite",
+        "calcite_pillar",
+        "calcite_slab",
+        "calcite_stairs",
+        "calcite_wall",
+        "polished_calcite",
+        "polished_calcite_slab",
+        "polished_calcite_stairs",
+        "polished_calcite_wall",
+        "polished_calcite_bricks",
+        "polished_calcite_brick_slab",
+        "polished_calcite_brick_stairs",
+        "polished_calcite_brick_wall",
         "tuff",
         "tuff_slab",
         "tuff_stairs",
@@ -4983,6 +5062,10 @@
         "snow",
         "ice",
         "snow_block",
+        "snow_bricks",
+        "snow_brick_stairs",
+        "snow_brick_slab",
+        "snow_brick_wall",
         "cactus",
         "cactus_flower",
         "clay",
@@ -5074,6 +5157,7 @@
         "sculk_vein",
         "sculk_catalyst",
         "sculk_shrieker",
+        "chiseled_soulshale",
         "enchanting_table",
         "end_portal_frame",
         "end_stone",
@@ -5164,6 +5248,11 @@
         "black_carpet",
         "terracotta",
         "packed_ice",
+        "packed_ice_bricks",
+        "packed_ice_brick_slab",
+        "packed_ice_brick_stairs",
+        "packed_ice_brick_wall",
+        "chiseled_packed_ice",
         "dirt_path",
         "white_stained_glass",
         "orange_stained_glass",
@@ -5335,6 +5424,7 @@
         "dead_horn_coral",
         "dead_tube_coral",
         "blue_ice",
+        "brittle_ice",
         "conduit",
         "polished_granite_stairs",
         "smooth_red_sandstone_stairs",
@@ -5572,6 +5662,8 @@
         "medium_amethyst_bud",
         "large_amethyst_bud",
         "amethyst_cluster",
+        "ice_crystal",
+        "icicle",
         "pointed_dripstone",
         "sulfur_spike",
         "ochre_froglight",
@@ -5624,6 +5716,18 @@
         "cobbled_deepslate",
         "polished_deepslate",
         "calcite",
+        "calcite_pillar",
+        "calcite_slab",
+        "calcite_stairs",
+        "calcite_wall",
+        "polished_calcite",
+        "polished_calcite_slab",
+        "polished_calcite_stairs",
+        "polished_calcite_wall",
+        "polished_calcite_bricks",
+        "polished_calcite_brick_slab",
+        "polished_calcite_brick_stairs",
+        "polished_calcite_brick_wall",
         "tuff",
         "tuff_slab",
         "tuff_stairs",
@@ -6023,6 +6127,10 @@
         "snow",
         "ice",
         "snow_block",
+        "snow_bricks",
+        "snow_brick_stairs",
+        "snow_brick_slab",
+        "snow_brick_wall",
         "cactus",
         "cactus_flower",
         "clay",
@@ -6114,6 +6222,7 @@
         "sculk_vein",
         "sculk_catalyst",
         "sculk_shrieker",
+        "chiseled_soulshale",
         "enchanting_table",
         "end_portal_frame",
         "end_stone",
@@ -6204,6 +6313,11 @@
         "black_carpet",
         "terracotta",
         "packed_ice",
+        "packed_ice_bricks",
+        "packed_ice_brick_slab",
+        "packed_ice_brick_stairs",
+        "packed_ice_brick_wall",
+        "chiseled_packed_ice",
         "dirt_path",
         "white_stained_glass",
         "orange_stained_glass",
@@ -6375,6 +6489,7 @@
         "dead_horn_coral",
         "dead_tube_coral",
         "blue_ice",
+        "brittle_ice",
         "conduit",
         "polished_granite_stairs",
         "smooth_red_sandstone_stairs",
@@ -6612,6 +6727,8 @@
         "medium_amethyst_bud",
         "large_amethyst_bud",
         "amethyst_cluster",
+        "ice_crystal",
+        "icicle",
         "pointed_dripstone",
         "sulfur_spike",
         "ochre_froglight",
@@ -6796,18 +6913,18 @@
       ],
       "new_in_nightly": []
     },
-    "PlaceOnWaterBlockItem": {
+    "PlaceOnFluidBlockItem": {
       "implemented": true,
       "todos": [],
       "entries": [
         "lily_pad",
         "frogspawn"
       ],
-      "released": [
+      "released": [],
+      "new_in_nightly": [
         "lily_pad",
         "frogspawn"
-      ],
-      "new_in_nightly": []
+      ]
     },
     "GameMasterBlockItem": {
       "implemented": false,
@@ -7017,6 +7134,17 @@
         "snowball"
       ],
       "new_in_nightly": []
+    },
+    "IceBallItem": {
+      "implemented": true,
+      "todos": [],
+      "entries": [
+        "ice_ball"
+      ],
+      "released": [],
+      "new_in_nightly": [
+        "ice_ball"
+      ]
     },
     "MobBucketItem": {
       "implemented": false,
@@ -7360,6 +7488,7 @@
         "bogged_spawn_egg",
         "camel_husk_spawn_egg",
         "drowned_spawn_egg",
+        "frostbite_spawn_egg",
         "husk_spawn_egg",
         "parched_spawn_egg",
         "skeleton_spawn_egg",
@@ -7450,6 +7579,7 @@
         "bogged_spawn_egg",
         "camel_husk_spawn_egg",
         "drowned_spawn_egg",
+        "frostbite_spawn_egg",
         "husk_spawn_egg",
         "parched_spawn_egg",
         "skeleton_spawn_egg",
@@ -8364,6 +8494,15 @@
       "released": [],
       "new_in_nightly": []
     },
+    "Frostbite": {
+      "implemented": false,
+      "todos": [],
+      "entries": [
+        "frostbite"
+      ],
+      "released": [],
+      "new_in_nightly": []
+    },
     "MinecartFurnace": {
       "implemented": false,
       "todos": [],
@@ -8471,6 +8610,17 @@
       ],
       "released": [],
       "new_in_nightly": []
+    },
+    "IceBall": {
+      "implemented": true,
+      "todos": [],
+      "entries": [
+        "ice_ball"
+      ],
+      "released": [],
+      "new_in_nightly": [
+        "ice_ball"
+      ]
     },
     "Illusioner": {
       "implemented": false,
