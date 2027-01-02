@@ -2,8 +2,8 @@
   "meta": {
     "source": "nightly",
     "steel_version": "0.18.0+mc26.4.1",
-    "steel_commit": "91370ad314bc7095d00dffe0e5ce065ee1576265",
-    "steel_committed_at": "2027-01-02T16:33:55+01:00",
+    "steel_commit": "daafb80f5b0bd11523b4ebf62972b551101cb99f",
+    "steel_committed_at": "2027-01-02T16:42:37+01:00",
     "latest_release": "v0.18.0+mc26.4.1"
   },
   "blocks": {
@@ -1223,9 +1223,7 @@
     },
     "ChestBlock": {
       "implemented": true,
-      "todos": [
-        "Check sitting cats above the chest when combining halves"
-      ],
+      "todos": [],
       "entries": [
         "chest"
       ],
@@ -2611,13 +2609,15 @@
       "new_in_nightly": []
     },
     "TrappedChestBlock": {
-      "implemented": false,
+      "implemented": true,
       "todos": [],
       "entries": [
         "trapped_chest"
       ],
       "released": [],
-      "new_in_nightly": []
+      "new_in_nightly": [
+        "trapped_chest"
+      ]
     },
     "WeightedPressurePlateBlock": {
       "implemented": true,
@@ -4239,9 +4239,6 @@
     "CopperChestBlock": {
       "implemented": true,
       "todos": [
-        "Check sitting cats above the chest when combining halves",
-        "Anger nearby piglins on interaction",
-        "Support facing rotation and mirroring for structure transforms",
         "Provide copperblock conversion with connected half and oxidation normalization"
       ],
       "entries": [
@@ -9430,11 +9427,11 @@
     "/execute": {
       "implemented": true,
       "todos": [
-        "Add bossbar after Steel has a persistent custom-bossbar manager.",
-        "Add entity after live entity NBT can reload every command-visible field.",
         "Add items after every vanilla command-slot provider and container inventory is",
         "Add predicate and function after their runtime registries are ported.",
-        "Restore Steel stopwatch conditions with the stopwatch command system."
+        "Restore Steel stopwatch conditions with the stopwatch command system.",
+        "Add bossbar after Steel has a persistent custom-bossbar manager.",
+        "Add entity after live entity NBT can reload every command-visible field."
       ],
       "entries": [
         "/execute"
